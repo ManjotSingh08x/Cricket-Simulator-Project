@@ -12,11 +12,11 @@ Match::~Match() {
     cleanup();
 }
 
-bool Match::start(const std::string& india_path, const std::string& australia_path) {
+bool Match::start(const std::string& india_path, const std::string& england_path) {
     bool india_loaded = TeamLoader::load(india_path, india_team);
-    bool australia_loaded = TeamLoader::load(australia_path, australia_team);
+    bool england_loaded = TeamLoader::load(england_path, england_team);
 
-    if (!india_loaded || !australia_loaded) {
+    if (!india_loaded || !england_loaded) {
         std::cerr << "Error: Failed to load one or both teams" << std::endl;
         return false;
     }
@@ -33,13 +33,13 @@ bool Match::toss() {
 
     if (toss_result == 0) {
         batting_team = india_team;
-        bowling_team = australia_team;
+        bowling_team = england_team;
         batting_team_name = "India";
-        bowling_team_name = "Australia";
+        bowling_team_name = "england";
     } else {
-        batting_team = australia_team;
+        batting_team = england_team;
         bowling_team = india_team;
-        batting_team_name = "Australia";
+        batting_team_name = "england";
         bowling_team_name = "India";
     }
 
@@ -150,11 +150,11 @@ void Match::cleanup() {
     for (auto player : india_team) {
         delete player;
     }
-    for (auto player : australia_team) {
+    for (auto player : england_team) {
         delete player;
     }
     india_team.clear();
-    australia_team.clear();
+    england_team.clear();
     batting_team.clear();
     bowling_team.clear();
 }

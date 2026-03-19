@@ -2,17 +2,18 @@
 #define LOADER_HPP
 
 #include "player.hpp"
-#include <vector>
 #include <string>
+#include <vector>
+using namespace std;
 
-class TeamLoader {
-public:
-    static bool load(const std::string& filepath, std::vector<Player*>& players);
-
+class load_teams{
 private:
-    static Player* parsePlayer(const std::vector<std::string>& lines);
-    static std::string trim(const std::string& str);
-    static std::string getValue(const std::string& line);
+    static string trim(const string& str);
+    static string getValue(const string& line);
+    static Player* parsePlayer(const vector<string>& lines);
+
+public:
+    static bool load(const string& filepath, vector<Player*>& players);
 };
 
-#endif // LOADER_HPP
+#endif 

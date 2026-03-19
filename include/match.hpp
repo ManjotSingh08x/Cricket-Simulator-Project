@@ -9,7 +9,7 @@
 class Match {
 private:
     std::vector<Player*> india_team;
-    std::vector<Player*> australia_team;
+    std::vector<Player*> england_team;
 
     std::vector<Player*> batting_team;
     std::vector<Player*> bowling_team;
@@ -32,7 +32,7 @@ public:
     ~Match();
 
     bool start(const std::string& india_path = "stats/india.txt",
-               const std::string& australia_path = "stats/australia.txt");
+               const std::string& england_path = "stats/england.txt");
     bool toss();
     bool run(int num_overs = 20);
 

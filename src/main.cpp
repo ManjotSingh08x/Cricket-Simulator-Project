@@ -7,7 +7,7 @@ int main() {
     try {
         Match match;
 
-        if (!match.start("stats/india.txt", "stats/australia.txt")) {
+        if (!match.start("stats/india.txt", "stats/england.txt")) {
             std::cerr << "Failed to start match" << std::endl;
             return 1;
         }

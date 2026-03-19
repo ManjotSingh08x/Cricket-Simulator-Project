@@ -1,128 +1,113 @@
 #include "loader.hpp"
 #include <fstream>
-#include <sstream>
-#include <algorithm>
-#include <cctype>
 #include <iostream>
+#define pb push_back
+using namespace std;
 
-std::string TeamLoader::trim(const std::string& str) {
-    size_t first = str.find_first_not_of(" \t\r\n");
-    if (first == std::string::npos) return "";
-    size_t last = str.find_last_not_of(" \t\r\n");
-    return str.substr(first, last - first + 1);
+string load_teams::trim(const string& str) {
+    int i = 0;
+    int j = str.length() - 1;
+    while (i <= j && (str[i] == ' ' || str[i] == '\t' || str[i] == '\n' || str[i] == '\r')) i++;
+    while (j >= i && (str[j] == ' ' || str[j] == '\t' || str[j] == '\n' || str[j] == '\r')) j--;
+    return str.substr(i, j - i + 1);
 }
 
-std::string TeamLoader::getValue(const std::string& line) {
-    size_t pos = line.find('=');
-    if (pos != std::string::npos) {
-        return trim(line.substr(pos + 1));
-    }
-    return "";
-}
-
-Player* TeamLoader::parsePlayer(const std::vector<std::string>& lines) {
-    std::string name;
-    std::string role_str;
-    double strike_rate = 0.0;
-    double avg = 0.0;
-    int expected_balls = 0;
-    int thread_priority = 5;
-    bool is_death_specialist = false;
-    double economy = 0.0;
-    int max_overs = 0;
-
-    for (const auto& line : lines) {
-        std::string trimmed = trim(line);
-        if (trimmed.empty() || trimmed[0] == '#') continue;
-
-        if (trimmed.find("name=") != std::string::npos) {
-            name = getValue(trimmed);
-        } else if (trimmed.find("role=") != std::string::npos) {
-            role_str = getValue(trimmed);
-        } else if (trimmed.find("strike_rate=") != std::string::npos) {
-            strike_rate = std::stod(getValue(trimmed));
-        } else if (trimmed.find("avg=") != std::string::npos) {
-            avg = std::stod(getValue(trimmed));
-        } else if (trimmed.find("expected_balls=") != std::string::npos) {
-            expected_balls = std::stoi(getValue(trimmed));
-        } else if (trimmed.find("thread_priority=") != std::string::npos) {
-            thread_priority = std::stoi(getValue(trimmed));
-        } else if (trimmed.find("is_death_specialist=") != std::string::npos) {
-            std::string val = getValue(trimmed);
-            is_death_specialist = (val == "true" || val == "True" || val == "TRUE" || val == "1");
-        } else if (trimmed.find("economy=") != std::string::npos) {
-            economy = std::stod(getValue(trimmed));
-        } else if (trimmed.find("max_overs=") != std::string::npos) {
-            max_overs = std::stoi(getValue(trimmed));
+string load_teams::getValue(const string& line) {
+    int pos = -1;
+    for (size_t i = 0; i < line.length(); i++){
+        if (line[i] == '='){
+            pos = i;
+            break;
         }
     }
+    if (pos == -1) { return ""; }
+    string value = line.substr(pos + 1);
+    return trim(value);
+}
 
-    if (role_str == "BATSMAN") {
-        return new Batsman(name, strike_rate, avg, expected_balls, thread_priority, is_death_specialist);
-    } else if (role_str == "BOWLER") {
-        return new Bowler(name, strike_rate, avg, expected_balls, economy, max_overs, thread_priority, is_death_specialist);
-    } else if (role_str == "ALL_ROUNDER") {
-        return new Batsman(name, strike_rate, avg, expected_balls, thread_priority, is_death_specialist);
-    } else if (role_str == "WICKETKEEPER") {
-        return new Batsman(name, strike_rate, avg, expected_balls, thread_priority, is_death_specialist);
+Player* load_teams::parsePlayer(const vector<string>& lines) {
+    string name, role_str;
+    double strike_rate = 0.0, avg = 0.0, economy = 0.0;
+    int expected_balls = 0, thread_priority = 5, max_overs = 0;
+    bool is_death_specialist = false;
+    PlayerStats stats;
+
+    for (const auto& line : lines){
+        string text = trim(line);
+
+        if(text.empty() || text[0] == '#' || text[0] == '[') continue;
+        if(text.find("name=") == 0) name = getValue(text);
+        else if(text.find("role=") == 0) role_str = getValue(text);
+        else if(text.find("strike_rate=") == 0) strike_rate = stod(getValue(text));
+        else if(text.find("avg=") == 0) avg = stod(getValue(text));
+        else if(text.find("expected_balls=") == 0) expected_balls = stoi(getValue(text));
+        else if(text.find("thread_priority=") == 0) thread_priority = stoi(getValue(text));
+        else if (text.find("is_death_specialist=") == 0){
+            string val = getValue(text);
+            is_death_specialist = (val == "true" || val == "1");
+        }
+        else if (text.find("economy=") == 0) economy = stod(getValue(text));
+        else if (text.find("max_overs=") == 0) max_overs = stoi(getValue(text));
+        else if (text.find("fitness=") == 0) stats.fitness = stod(getValue(text));
+        else if (text.find("catching_efficiency=") == 0) stats.catching_efficiency = stod(getValue(text));
+        else if (text.find("clutch_factor=") == 0) stats.clutch_factor = stod(getValue(text));
+        else if (text.find("pressure_performance=") == 0) stats.pressure_performance = stod(getValue(text));
+        else if (text.find("batting=") == 0) stats.batting = stod(getValue(text));
+        else if (text.find("shot_selection=") == 0) stats.shot_selection = stod(getValue(text));
+        else if (text.find("power_hitting=") == 0) stats.power_hitting = stod(getValue(text));
+        else if (text.find("pace_skill=") == 0) stats.pace_skill = stod(getValue(text));
+        else if (text.find("swing_skill=") == 0) stats.swing_skill = stod(getValue(text));
+        else if (text.find("spin_skill=") == 0) stats.spin_skill = stod(getValue(text));
+        else if (text.find("spin_quantity=") == 0) stats.spin_quantity = stod(getValue(text));
+        else if (text.find("line_accuracy=") == 0) stats.line_accuracy = stod(getValue(text));
+        else if (text.find("length_control=") == 0) stats.length_control = stod(getValue(text));
     }
 
-    std::cerr << "Warning: Unknown player role: " << role_str << std::endl;
+    if (role_str == "BATSMAN" || role_str == "WICKETKEEPER"){
+        return new Batsman(name, strike_rate, avg, expected_balls, thread_priority, is_death_specialist, stats);
+    } 
+    else if(role_str == "BOWLER" || role_str == "ALL_ROUNDER"){
+        PlayerRole actual_role = (role_str == "ALL_ROUNDER") ? PlayerRole :: ALL_ROUNDER : PlayerRole :: BOWLER;
+        return new Bowler(name, actual_role, strike_rate, avg, expected_balls, economy, max_overs, thread_priority, is_death_specialist, stats);
+    }
+    
+    cerr << "Unknown player role: " << role_str << endl;
     return nullptr;
 }
 
-bool TeamLoader::load(const std::string& filepath, std::vector<Player*>& players) {
-    std::ifstream file(filepath);
-    if (!file.is_open()) {
-        std::cerr << "Error: Could not open file: " << filepath << std::endl;
+bool load_teams::load(const string& filepath, vector<Player*>& players){
+    ifstream file(filepath);
+    if (!file.is_open()){
         return false;
     }
 
-    std::string line;
-    std::vector<std::string> current_player_block;
-    bool in_player_block = false;
+    string line;
+    vector<string> blocks;
 
-    while (std::getline(file, line)) {
-        std::string trimmed = trim(line);
+    while(getline(file, line)){
+        string str = trim(line);
 
-        if (trimmed.empty() || trimmed[0] == '#') {
-            continue;
-        }
+        if (str == "" || str[0] == '#' || str.find("TEAM ") == 0) continue;
 
-        if (trimmed.find("TEAM ") == 0) {
-            continue;
-        }
-
-        if (trimmed == "[player]") {
-            if (in_player_block && !current_player_block.empty()) {
-                Player* player = parsePlayer(current_player_block);
-                if (player != nullptr) {
-                    players.push_back(player);
-                }
+        if (str == "[player]"){
+            if (!blocks.empty()) {
+                Player* p = parsePlayer(blocks);
+                if (p != NULL) players.pb(p);
+                blocks.clear();
             }
-            current_player_block.clear();
-            in_player_block = true;
             continue;
         }
 
-        if (in_player_block) {
-            current_player_block.push_back(trimmed);
+        blocks.pb(str);
+    }
+
+    if(blocks.size() > 0){
+        Player* p = parsePlayer(blocks);
+        if (p != NULL) {
+            players.push_back(p);
         }
     }
 
-    if (in_player_block && !current_player_block.empty()) {
-        Player* player = parsePlayer(current_player_block);
-        if (player != nullptr) {
-            players.push_back(player);
-        }
-    }
-
-    file.close();
-
-    if (players.empty()) {
-        std::cerr << "Warning: No players loaded from " << filepath << std::endl;
-        return false;
-    }
-
-    return true;
+    if (players.size() > 0) return true;
+    else return false;
 }
