@@ -5,19 +5,23 @@
 #include <vector>
 #include <pthread.h>
 #include "match_context.hpp"
-using namespace std;
 
 struct MatchContext;
 
-enum class PlayerRole{ BATSMAN, BOWLER, ALL_ROUNDER, WICKETKEEPER};
-
-struct BattingResult{
-    BallData hit_ball;
-    bool wicket;
-    int hit_quarter;
-    int runs_scored;   
+enum class PlayerRole {
+    BATSMAN,
+    BOWLER,
+    ALL_ROUNDER,
+    WICKETKEEPER
 };
-struct PlayerStats{
+
+struct BattingResult {
+    BallData hit_ball;
+    bool is_wicket;
+    int hit_quarter;
+};
+
+struct PlayerStats {
     double fitness = 0.0;
     double catching_efficiency = 0.0;
     double clutch_factor = 0.0;
@@ -33,39 +37,24 @@ struct PlayerStats{
     double length_control = 0.0;
 };
 
-class Player{
-
+class Player {
 protected:
-    string name;
+    std::string name;
     PlayerRole role;
     double strike_rate;
     double avg;
     int expected_balls;
     int thread_priority;
-    bool death_specialist;
+    bool is_death_specialist;
     PlayerStats stats;
-    
+
     pthread_t thread_id;
     MatchContext* context = nullptr;
-
     int fielding_quarter = -1;
-    bool currently_bowling = false;
-    bool striker = false;
-    bool fielding_team = false;
-    bool out = false;
-
-    double wicket_prob_modifier = 1.0;
-    int runs_scored = 0;
-    int balls_faced = 0;
-
-    DeadlockState* deadlock_state = nullptr;
-    int deadlock_idx = -1;
-
-    void deadlockReq(int res);
-    void deadlockAcq(int res);
-    void deadlockRel(int res);
-    void deadlockCondWaitEnter(int res) { deadlockRel(res); }
-    void deadlockCondWaitExit(int res)  { deadlockAcq(res); }
+    bool is_currently_bowling = false;
+    bool is_striker = false;
+    bool is_fielding_team = false;
+    bool is_out = false;
 
     static void* threadEntry(void* arg);
     virtual void threadLoop() = 0;
@@ -77,52 +66,51 @@ protected:
     bool calculateFielding(const BallData& hit_ball, const PlayerStats& fielder_stats, int hit_quarter, int fielding_quarter);
 
 public:
-    Player(const string& name, PlayerRole role, double strike_rate, double avg,
-        int expected_balls, int thread_priority, bool death_specialist, const PlayerStats& stats);
-    
+    Player(const std::string& name, PlayerRole role, double strike_rate, double avg,
+           int expected_balls, int thread_priority, bool is_death_specialist, const PlayerStats& stats);
     virtual ~Player() = default;
 
-    string getName() const;
+    std::string getName() const;
     PlayerRole getRole() const;
     double getStrikeRate() const;
     double getAvg() const;
     int getExpectedBalls() const;
     int getThreadPriority() const;
-    bool deathSpecialist() const;
-    bool Out() const;
+    bool isDeathSpecialist() const;
+    bool isOut() const;
     const PlayerStats& getStats() const;
 
     void setName(const std::string& name);
     void setPriority(int priority);
-
-    void addRuns(int runs);
-    void addBall();
-    int  getRunsScored() const;
-    int  getBallsFaced() const;
-
     void setContext(MatchContext* ctx);
-    void setDeadlockState(DeadlockState* deadlock_state);
     void setFieldingQuarter(int quarter);
     void setCurrentlyBowling(bool status);
     void setStriker(bool status);
-    void setFieldingTeam(bool status);
-    void setOut(bool o);
-    void setWicketProbModifier(double modifier);
+    void setIsFieldingTeam(bool status);
+    void setOut(bool out);
     void startThread();
     void joinThread();
 
     virtual void play() = 0;
 };
 
-class Batsman : public Player{
+class Batsman : public Player {
 private:
+    int runs_scored = 0;
+    int balls_faced = 0;
 
 protected:
     void threadLoop() override;
 
 public:
     Batsman(const std::string& name, double strike_rate, double avg,
-        int expected_balls, int thread_priority, bool death_specialist, const PlayerStats& stats);
+            int expected_balls, int thread_priority, bool is_death_specialist, const PlayerStats& stats);
+
+    int getRunsScored() const;
+    int getBallsFaced() const;
+
+    void addRuns(int runs);
+    void addBall();
 
     void play() override;
 };
@@ -139,9 +127,9 @@ protected:
     void threadLoop() override;
 
 public:
-    Bowler(const string& name, PlayerRole role, double strike_rate, double avg,
+    Bowler(const std::string& name, double strike_rate, double avg,
            int expected_balls, double economy, int max_overs,
-           int thread_priority, bool death_specialist, const PlayerStats& stats);
+           int thread_priority, bool is_death_specialist, const PlayerStats& stats);
 
     double getEconomy() const;
     int getMaxOvers() const;
@@ -155,4 +143,4 @@ public:
     void play() override;
 };
 
-#endif
+#endif // PLAYER_HPP

@@ -2,6 +2,7 @@
 #define MATCH_HPP
 
 #include "player.hpp"
+#include "match_context.hpp"
 #include <vector>
 #include <string>
 #include <memory>
@@ -10,7 +11,6 @@ class Match {
 private:
     std::vector<Player*> india_team;
     std::vector<Player*> england_team;
-
     std::vector<Player*> batting_team;
     std::vector<Player*> bowling_team;
     std::string batting_team_name;
@@ -22,10 +22,11 @@ private:
     int wickets = 0;
     int target_overs = 20;
 
-    Batsman* current_batsman = nullptr;
-    Batsman* striker = nullptr;
-    Batsman* non_striker = nullptr;
+    Player* striker = nullptr;
+    Player* non_striker = nullptr;
     Bowler* current_bowler = nullptr;
+
+    MatchContext context;
 
 public:
     Match();
@@ -33,8 +34,11 @@ public:
 
     bool start(const std::string& india_path = "stats/india.txt",
                const std::string& england_path = "stats/england.txt");
+
     bool toss();
     bool run(int num_overs = 20);
+    void setBattingOrder(const std::vector<int>& new_indices);
+    void setBowlingOrder(const std::vector<int>& new_indices);
 
     const std::vector<Player*>& getBattingTeam() const;
     const std::vector<Player*>& getBowlingTeam() const;
@@ -46,8 +50,7 @@ public:
     int getWickets() const;
 
 private:
-    void simulateBall();
     void cleanup();
 };
 
-#endif
+#endif // MATCH_HPP

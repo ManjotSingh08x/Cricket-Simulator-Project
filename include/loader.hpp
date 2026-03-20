@@ -4,16 +4,15 @@
 #include "player.hpp"
 #include <string>
 #include <vector>
-using namespace std;
 
-class load_teams{
+class TeamLoader {
 private:
-    static string trim(const string& str);
-    static string getValue(const string& line);
-    static Player* parsePlayer(const vector<string>& lines);
+    static std::string trim(const std::string& str);
+    static std::string getValue(const std::string& line);
+    static Player* parsePlayer(const std::vector<std::string>& lines);
 
 public:
-    static bool load(const string& filepath, vector<Player*>& players);
+    static bool load(const std::string& filepath, std::vector<Player*>& players);
 };
 
 #endif 
