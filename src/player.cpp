@@ -27,6 +27,7 @@ void Player::setCurrentlyBowling(bool status) { is_currently_bowling = status; }
 void Player::setStriker(bool status) { is_striker = status; }
 void Player::setOut(bool out) { is_out = out; }
 void Player::setIsFieldingTeam(bool status) { is_fielding_team = status; }
+void Player::setWicketProbModifier(double modifier) {wicket_prob_modifier = modifier;}
 
 void Player::startThread() {
     pthread_create(&thread_id, nullptr, Player::threadEntry, this);

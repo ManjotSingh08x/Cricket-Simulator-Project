@@ -55,6 +55,7 @@ protected:
     bool is_striker = false;
     bool is_fielding_team = false;
     bool is_out = false;
+    double wicket_prob_modifier = 0;
 
     static void* threadEntry(void* arg);
     virtual void threadLoop() = 0;
@@ -87,6 +88,7 @@ public:
     void setCurrentlyBowling(bool status);
     void setStriker(bool status);
     void setIsFieldingTeam(bool status);
+    void setWicketProbModifier(double modifier);
     void setOut(bool out);
     void startThread();
     void joinThread();
