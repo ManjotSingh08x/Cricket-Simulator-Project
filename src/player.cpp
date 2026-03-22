@@ -26,8 +26,9 @@ void Player::setFieldingQuarter(int quarter) { fielding_quarter = quarter; }
 void Player::setCurrentlyBowling(bool status) { is_currently_bowling = status; }
 void Player::setStriker(bool status) { is_striker = status; }
 void Player::setOut(bool out) { is_out = out; }
-void Player::setIsFieldingTeam(bool status) { is_fielding_team = status; }
-void Player::setWicketProbModifier(double modifier) {wicket_prob_modifier = modifier;}
+void Player::setIsFieldingTeam(bool status) {is_fielding_team = status;}
+void Player::setWicketProbModifier(double modifier) { wicket_prob_modifier = modifier; }
+
 
 void Player::startThread() {
     pthread_create(&thread_id, nullptr, Player::threadEntry, this);
@@ -46,53 +47,88 @@ void* Player::threadEntry(void* arg) {
 BallData Player::calculateBowling(const PlayerStats& bowler_stats) {
     thread_local std::mt19937 gen(std::random_device{}());
     std::uniform_real_distribution<> dis(-5.0, 5.0);
+    std::uniform_real_distribution<> dis_prob(0.0, 1.0);
 
     BallData ball;
-    ball.speed = bowler_stats.pace_skill + dis(gen);
-    ball.swing = bowler_stats.swing_skill + dis(gen);
-    ball.spin = bowler_stats.spin_skill + dis(gen);
+    ball.speed = bowler_stats.pace_skill * 150.0 + dis(gen);
+    ball.swing = bowler_stats.swing_skill * 10.0  + dis(gen) * 0.5;
+    ball.spin  = bowler_stats.spin_skill  * 10.0  + dis(gen) * 0.5;
+
+    double wide_prob = (1.0 - bowler_stats.line_accuracy) * 0.30;
+    ball.is_wide = (dis_prob(gen) < wide_prob);
 
     return ball;
 }
 
 BattingResult Player::calculateBatting(const BallData& incoming_ball, const PlayerStats& batter_stats) {
+    // 1. Calculate hit outcomes based on bowler threat and batter skill distributions
     thread_local std::mt19937 gen(std::random_device{}());
     std::uniform_int_distribution<> dis_quarter(0, 3);
     std::uniform_real_distribution<> dis_prob(0.0, 1.0);
 
     BattingResult res;
-    res.hit_quarter = dis_quarter(gen);
+    res.hit_quarter  = dis_quarter(gen);
+    res.runs_scored  = 0;
+    res.is_wicket    = false;
 
-    double miss_prob = 0.0005 / (batter_stats.batting > 0 ? batter_stats.batting : 1.0);
-    res.is_wicket = (dis_prob(gen) < miss_prob);
+    double ball_threat = (incoming_ball.speed / 160.0) * 0.40
+                       + (incoming_ball.swing  /  10.0) * 0.30
+                       + (incoming_ball.spin   /  10.0) * 0.30;
+    ball_threat = std::max(0.0, std::min(1.0, ball_threat));
+
+    double batter_skill = batter_stats.power_hitting * 0.50
+                        + batter_stats.shot_selection * 0.50;
+    batter_skill = std::max(0.0, std::min(1.0, batter_skill));
+
+    double advantage = batter_skill - ball_threat;
+
+    double wicket_prob = wicket_prob_modifier
+                       * (1.0 + ball_threat * 0.60 - batter_skill * 0.40);
+    wicket_prob = std::max(0.01, std::min(0.50, wicket_prob));
+    res.is_wicket = (dis_prob(gen) < wicket_prob);
+
+    double shift = advantage * 0.20;
+    double p_dot  = std::max(0.10, std::min(0.65, 0.38 - shift));
+    double p_one  = 0.28;
+    double p_two  = 0.14;
+    double p_three = 0.04;
+    double p_four = std::max(0.04, std::min(0.25, 0.10 + shift * 0.75));
+
+    double roll = dis_prob(gen);
+    if      (roll < p_dot)                                     res.runs_scored = 0;
+    else if (roll < p_dot + p_one)                             res.runs_scored = 1;
+    else if (roll < p_dot + p_one + p_two)                     res.runs_scored = 2;
+    else if (roll < p_dot + p_one + p_two + p_three)           res.runs_scored = 3;
+    else if (roll < p_dot + p_one + p_two + p_three + p_four)  res.runs_scored = 4;
+    else                                                        res.runs_scored = 6;
+
+    if (res.is_wicket) res.runs_scored = 0;
 
     res.hit_ball.speed = incoming_ball.speed * (batter_stats.power_hitting > 0 ? batter_stats.power_hitting : 1.0);
     res.hit_ball.swing = 0.0;
-    res.hit_ball.spin = 0.0;
+    res.hit_ball.spin  = 0.0;
 
     return res;
 }
 
 bool Player::calculateFielding(const BallData& hit_ball, const PlayerStats& fielder_stats, int hit_quarter, int fielding_quarter) {
     if (hit_quarter != fielding_quarter) return false;
-
+    
     thread_local std::mt19937 gen(std::random_device{}());
     std::uniform_real_distribution<> dis(0.0, 1.0);
-
+    
     double speed_modifier = (hit_ball.speed > 130.0) ? 0.7 : 1.0;
     double catch_chance = fielder_stats.catching_efficiency * 0.001 * speed_modifier;
-
+    
     return (catch_chance > 0.0 && dis(gen) < catch_chance);
 }
 
 void Player::fielderThreadLoop() {
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_real_distribution<> dis(0.0, 1.0);
 
     while (context->match_active) {
         pthread_mutex_lock(&context->field_mutex);
-        std::cout << name << " is waiting for the ball to come into play." << std::endl;
 
         while (!context->ball_in_air && context->match_active) {
             pthread_cond_wait(&context->field_cv, &context->field_mutex);
@@ -103,93 +139,100 @@ void Player::fielderThreadLoop() {
             break;
         }
 
-        std::cout << name << " is attempting to field the ball." << std::endl;
-
         if (!context->ball_dead && !context->is_wicket_this_ball) {
             bool caught = calculateFielding(context->current_ball, stats, context->hit_quarter, fielding_quarter);
 
             if (caught) {
-                std::cout << name << " has taken a catch!" << std::endl;
                 context->is_wicket_this_ball = true;
-                context->ball_dead = true;
+                context->ball_dead = true; 
                 context->runs_scored_this_ball = 0;
+                std::cout << "Field - " << name << ": Ball caught out of the air.\n";
             }
         }
 
         context->fielders_pending--;
 
         if (context->fielders_pending == 0) {
-            if (!context->is_wicket_this_ball) {
-                context->runs_scored_this_ball = (dis(gen) > 0.5) ? 1 : 2;
-                context->ball_dead = true;
-                std::cout << "All fielders have finished their attempt. Runs awarded: " << context->runs_scored_this_ball << std::endl;
-            }
+            context->ball_dead = true;
             pthread_cond_broadcast(&context->umpire_cv);
         }
 
+        // 2. Barrier synchronization: fielders await umpire evaluation before proceeding
         while (context->ball_in_air && context->match_active) {
             pthread_cond_wait(&context->umpire_cv, &context->field_mutex);
         }
-
-        if (!context->match_active) {
+        
+        if(!context->match_active){
             pthread_mutex_unlock(&context->field_mutex);
             break;
         }
-
+        
         context->fielders_ready++;
-
-        if (context->fielders_ready == 10) {
-            std::cout << "All fielders are ready for the next delivery." << std::endl;
+        
+        if (context->fielders_ready == 10){
             pthread_cond_broadcast(&context->umpire_cv);
         }
-
+        
         pthread_mutex_unlock(&context->field_mutex);
     }
 }
 
-void Player::batsmanThreadLoop() {
+void Player::batsmanThreadLoop(){
     while (context && context->match_active) {
         pthread_mutex_lock(&context->roster_mutex);
-        std::cout << name << " is waiting for their turn at the crease." << std::endl;
-
-        while (!is_striker && context->match_active) {
+        
+        while (!is_striker && context->match_active){
             pthread_cond_wait(&context->roster_cv, &context->roster_mutex);
         }
         pthread_mutex_unlock(&context->roster_mutex);
-
+        
         if (!context->match_active) break;
-
+        
         pthread_mutex_lock(&context->pitch_mutex);
-        std::cout << name << " is ready at the crease." << std::endl;
-
+        
         while ((!context->ball_delivered || !is_striker) && context->match_active) {
             pthread_cond_wait(&context->pitch_cv, &context->pitch_mutex);
         }
-
+        
         if (!context->match_active) {
             pthread_mutex_unlock(&context->pitch_mutex);
             break;
         }
-
-        std::cout << name << " is facing the delivery." << std::endl;
+        
         context->ball_delivered = false;
         pthread_mutex_unlock(&context->pitch_mutex);
 
         pthread_mutex_lock(&context->field_mutex);
+
+        // 3. Wide ball edge case: bypass batting calculations but trigger fielding sequence
+        if (context->current_ball.is_wide) {
+            std::cout << "Bat - " << name << ": Wide ball detected, skipping shot.\n";
+            context->is_wicket_this_ball   = false;
+            context->runs_scored_this_ball = 1;
+            context->hit_quarter           = -1;
+            context->fielders_pending      = 10;
+            context->fielders_ready        = 0;
+            context->ball_dead             = true;
+            context->ball_in_air           = true;
+            pthread_cond_broadcast(&context->field_cv);
+            pthread_mutex_unlock(&context->field_mutex);
+            continue;
+        }
+
         BattingResult b_result = calculateBatting(context->current_ball, stats);
-        context->current_ball = b_result.hit_ball;
-        context->hit_quarter = b_result.hit_quarter;
-        context->is_wicket_this_ball = b_result.is_wicket;
-        context->runs_scored_this_ball = 0;
+        context->current_ball            = b_result.hit_ball;
+        context->hit_quarter             = b_result.hit_quarter;
+        context->is_wicket_this_ball     = b_result.is_wicket;
+        context->runs_scored_this_ball   = b_result.runs_scored;
 
         context->fielders_pending = 10;
-        context->fielders_ready = 0;
-        context->ball_dead = b_result.is_wicket;
-        context->ball_in_air = true;
-
-        std::cout << name << " has played the shot." << std::endl;
+        context->fielders_ready   = 0;
+        context->ball_dead        = b_result.is_wicket;
+        context->ball_in_air      = true;
+        
+        std::cout << "Bat - " << name << ": Ball hit to quarter " << context->hit_quarter << " (Wicket: " << b_result.is_wicket << ", Runs: " << b_result.runs_scored << ").\n";
         pthread_cond_broadcast(&context->field_cv);
-
+        
         pthread_mutex_unlock(&context->field_mutex);
     }
 }
@@ -205,19 +248,18 @@ void Batsman::addRuns(int runs) { if (!is_out) runs_scored += runs; }
 void Batsman::addBall() { if (!is_out) balls_faced++; }
 
 void Batsman::play() {}
-
 void Batsman::threadLoop() {
-    if (is_fielding_team) {
+    if (is_fielding_team){
         fielderThreadLoop();
     } else {
         batsmanThreadLoop();
     }
 }
 
-Bowler::Bowler(const std::string& name, double strike_rate, double avg,
+Bowler::Bowler(const std::string& name, PlayerRole role, double strike_rate, double avg,
                int expected_balls, double economy, int max_overs,
                int thread_priority, bool is_death_specialist, const PlayerStats& stats)
-    : Player(name, PlayerRole::BOWLER, strike_rate, avg, expected_balls, thread_priority, is_death_specialist, stats),
+    : Player(name, role, strike_rate, avg, expected_balls, thread_priority, is_death_specialist, stats),
       economy(economy), max_overs(max_overs) {}
 
 double Bowler::getEconomy() const { return economy; }
@@ -232,39 +274,35 @@ void Bowler::addOverBowled(int runs_in_over) {
         runs_conceded += runs_in_over;
     }
 }
-
 void Bowler::addWicket() { wickets_taken++; }
-
 void Bowler::play() {}
-
 void Bowler::threadLoop() {
-    if (!is_fielding_team) {
+    if (!is_fielding_team){
         batsmanThreadLoop();
         return;
     }
-    if (!is_currently_bowling) {
+    if (!is_currently_bowling){
         fielderThreadLoop();
         return;
     }
 
     while (context && context->match_active) {
         pthread_mutex_lock(&context->pitch_mutex);
-        std::cout << name << " is waiting for the signal to bowl." << std::endl;
-
+        
         while (!context->bowler_turn && context->match_active) {
             pthread_cond_wait(&context->pitch_cv, &context->pitch_mutex);
         }
-
+        
         if (!context->match_active) {
             pthread_mutex_unlock(&context->pitch_mutex);
             break;
         }
-
-        std::cout << name << " is running in to deliver the ball." << std::endl;
+        
         context->bowler_turn = false;
-        context->current_ball = calculateBowling(stats);
+        context->current_ball= calculateBowling(stats);
         context->ball_delivered = true;
-
+        
+        std::cout << "Bowl - " << name << ": Ball delivered.\n";
         pthread_cond_broadcast(&context->pitch_cv);
         pthread_mutex_unlock(&context->pitch_mutex);
     }

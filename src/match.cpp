@@ -1,14 +1,21 @@
 #include "match.hpp"
 #include "loader.hpp"
+#include <algorithm>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <cstdlib>
+#include <map>
 #include <random>
+#include <set>
 
 Match::Match() {}
 
 Match::~Match() {
     cleanup();
 }
+
+void Match::simulateBall() {}
 
 void Match::cleanup() {
     pthread_mutex_destroy(&context.pitch_mutex);
@@ -19,7 +26,7 @@ void Match::cleanup() {
     pthread_mutex_destroy(&context.roster_mutex);
     pthread_cond_destroy(&context.roster_cv);
 
-    for (auto player : india_team) delete player;
+    for (auto player : india_team)   delete player;
     for (auto player : england_team) delete player;
 
     india_team.clear();
@@ -28,74 +35,94 @@ void Match::cleanup() {
     bowling_team.clear();
 }
 
+void Match::maybeRecordBatStart(Player* p) {
+    if (!p || !scheduler) return;
+    const std::string& nm = p->getName();
+    if (!batted_set.count(nm)) {
+        scheduler->recordBatStart(nm, total_balls);
+        batted_set.insert(nm);
+    }
+}
+
 bool Match::start(const std::string& india_path, const std::string& england_path) {
-    if (!TeamLoader::load(india_path, india_team) || !TeamLoader::load(england_path, england_team)) {
+    if (!TeamLoader::load(india_path, india_team) ||
+        !TeamLoader::load(england_path, england_team)) {
         return false;
     }
     return true;
 }
 
-bool Match::toss() {
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(0, 1);
-
-    if (dis(gen) == 0) {
-        batting_team = india_team;
-        bowling_team = england_team;
-        batting_team_name = "India";
-        bowling_team_name = "England";
+bool Match::toss(const std::string& force_batting_team) {
+    if (!force_batting_team.empty()) {
+        if (force_batting_team == "India") {
+            batting_team = india_team;   bowling_team = england_team;
+            batting_team_name = "India"; bowling_team_name = "England";
+        } else {
+            batting_team = england_team; bowling_team = india_team;
+            batting_team_name = "England"; bowling_team_name = "India";
+        }
     } else {
-        batting_team = england_team;
-        bowling_team = india_team;
-        batting_team_name = "England";
-        bowling_team_name = "India";
+        std::mt19937 gen(std::random_device{}());
+        std::uniform_int_distribution<> dis(0, 1);
+        if (dis(gen) == 0) {
+            batting_team = india_team;   bowling_team = england_team;
+            batting_team_name = "India"; bowling_team_name = "England";
+        } else {
+            batting_team = england_team; bowling_team = india_team;
+            batting_team_name = "England"; bowling_team_name = "India";
+        }
     }
-    std::cout << "Toss won by " << bowling_team_name << ". They choose to bowl first." << std::endl;
+    std::cout << "Match Setup - Bowling Team: " << bowling_team_name << ", Batting Team: " << batting_team_name << "\n";
     return true;
 }
 
-void Match::setBattingOrder(const std::vector<int>& new_indices) {
-    if (new_indices.size() != batting_team.size()) return;
-    std::vector<Player*> temp_team;
-    temp_team.reserve(batting_team.size());
-    for (int index : new_indices) temp_team.push_back(batting_team[index]);
-    batting_team = temp_team;
-}
-
-void Match::setBowlingOrder(const std::vector<int>& new_indices) {
-    if (new_indices.size() != bowling_team.size()) return;
-    std::vector<Player*> temp_team;
-    temp_team.reserve(bowling_team.size());
-    for (int index : new_indices) temp_team.push_back(bowling_team[index]);
-    bowling_team = temp_team;
-}
-
-bool Match::run(int num_overs) {
+bool Match::run(int num_overs, SchedulerMode mode) {
     target_overs = num_overs;
-    total_runs = 0;
-    wickets = 0;
+    total_runs   = 0;
+    wickets      = 0;
     current_over = 0;
     current_ball = 0;
+    total_balls  = 0;
+    match_intensity = MatchIntensity::NORMAL;
+    batted_set.clear();
+    pitch_events.clear();
 
-    context.match_active = true;
+    scheduler = std::make_unique<BattingScheduler>(mode);
+    batting_team = scheduler->schedule(batting_team);
+
+    // 1. Arrival Time Registration: All batsmen are considered to have arrived at t=0 for scheduling purposes
+    for (auto player : batting_team)
+        scheduler->recordArrival(player->getName(), 0);
+
+    std::ofstream ball_log("logs/ball_by_ball.txt", std::ios::app);
+    const std::string mode_str = (mode == SchedulerMode::FCFS) ? "FCFS" : "SJF";
+    ball_log << "\n======= " << mode_str << " innings  |  " << batting_team_name << " bat =======\n";
+
+    context.match_active  = true;
     context.ball_delivered = false;
-    context.ball_in_air = false;
+    context.ball_in_air   = false;
 
-    striker = batting_team[0];
+    striker     = batting_team[0];
     non_striker = batting_team[1];
+
     pthread_mutex_lock(&context.roster_mutex);
     striker->setStriker(true);
     non_striker->setStriker(false);
-    std::cout << "Opening batsmen: " << striker->getName() << " and " << non_striker->getName() << std::endl;
-
+    std::cout << "Umpire: Striker set to " << striker->getName() << ", Non-striker set to " << non_striker->getName() << "\n";
     pthread_cond_broadcast(&context.roster_cv);
     pthread_mutex_unlock(&context.roster_mutex);
-    current_bowler = nullptr;
 
+    maybeRecordBatStart(striker);
+
+    auto isBowler = [](Player* p) {
+        return p->getRole() == PlayerRole::BOWLER ||
+               p->getRole() == PlayerRole::ALL_ROUNDER;
+    };
+
+    current_bowler = nullptr;
     int quarter_assign = 0;
     for (size_t i = 0; i < bowling_team.size(); ++i) {
-        if (bowling_team[i]->getRole() == PlayerRole::BOWLER && current_bowler == nullptr) {
+        if (isBowler(bowling_team[i]) && current_bowler == nullptr) {
             current_bowler = dynamic_cast<Bowler*>(bowling_team[i]);
             bowling_team[i]->setCurrentlyBowling(true);
         } else {
@@ -104,7 +131,7 @@ bool Match::run(int num_overs) {
             quarter_assign++;
         }
     }
-    std::cout << "Lead bowler: " << current_bowler->getName() << std::endl;
+    std::cout << "Umpire: Initial bowler is " << current_bowler->getName() << "\n";
 
     for (auto player : batting_team) {
         player->setContext(&context);
@@ -116,18 +143,23 @@ bool Match::run(int num_overs) {
         player->setIsFieldingTeam(true);
         player->startThread();
     }
+    std::cout << "Match Engine: All player threads initialized and started.\n";
 
     while (current_over < target_overs && wickets < 10) {
-        for (int ball = 0; ball < 6 && wickets < 10; ++ball) {
+        int legal_balls = 0;
+        int over_start_runs = total_runs;
+        
+        while (legal_balls < 6 && wickets < 10) {
+            bool is_wide_ball = false;
+            std::cout << "\nUmpire: Commencing Over " << current_over << ", Ball " << legal_balls + 1 << "\n";
+
             pthread_mutex_lock(&context.field_mutex);
-
-            while (context.fielders_ready < 10 && context.match_active) {
+            while (context.fielders_ready < 10 && context.match_active)
                 pthread_cond_wait(&context.umpire_cv, &context.field_mutex);
-            }
 
-            context.ball_dead = false;
+            context.ball_dead             = false;
             context.runs_scored_this_ball = 0;
-            context.is_wicket_this_ball = false;
+            context.is_wicket_this_ball   = false;
             pthread_mutex_unlock(&context.field_mutex);
 
             pthread_mutex_lock(&context.pitch_mutex);
@@ -136,70 +168,154 @@ bool Match::run(int num_overs) {
             pthread_mutex_unlock(&context.pitch_mutex);
 
             pthread_mutex_lock(&context.field_mutex);
-            while (!context.ball_dead && context.match_active) {
+            while (!context.ball_dead && context.match_active)
                 pthread_cond_wait(&context.umpire_cv, &context.field_mutex);
-            }
+
+            is_wide_ball = context.current_ball.is_wide;
+            std::string batsman_this_ball = striker ? striker->getName() : "?";
 
             total_runs += context.runs_scored_this_ball;
+            std::string outcome_str;
+            
             pthread_mutex_lock(&context.roster_mutex);
             if (context.is_wicket_this_ball) {
                 wickets++;
+                outcome_str = "WICKET";
                 if (striker) {
                     striker->setOut(true);
                     striker->setStriker(false);
                 }
+                
+                // 2. Roster Management: Inject next scheduled batsman into active striker slot
                 if (static_cast<size_t>(wickets + 1) < batting_team.size()) {
                     Player* next_p = batting_team[wickets + 1];
                     striker = next_p;
-                    if (striker) striker->setStriker(true);
+                    striker->setStriker(true);
+                    maybeRecordBatStart(striker);
                 } else {
                     striker = nullptr;
                 }
+                maybeRecordBatStart(non_striker);
+            } else if (is_wide_ball) {
+                outcome_str = "WIDE +1";
             } else if (context.runs_scored_this_ball % 2 != 0) {
+                outcome_str = std::to_string(context.runs_scored_this_ball) + " run(s) [swap]";
                 if (striker && non_striker) {
                     striker->setStriker(false);
                     non_striker->setStriker(true);
                     std::swap(striker, non_striker);
+                    maybeRecordBatStart(striker);
                 }
+            } else {
+                outcome_str = std::to_string(context.runs_scored_this_ball) + " run(s)";
             }
             pthread_cond_broadcast(&context.roster_cv);
             pthread_mutex_unlock(&context.roster_mutex);
+
+            {
+                PitchBallEvent ev;
+                ev.total_ball  = total_balls;
+                ev.over        = current_over;
+                ev.ball_in_over = is_wide_ball ? 0 : (legal_balls + 1);
+                ev.bowler      = current_bowler ? current_bowler->getName() : "?";
+                ev.batsman     = batsman_this_ball;
+                ev.is_wide     = is_wide_ball;
+                ev.runs        = context.runs_scored_this_ball;
+                ev.is_wicket   = context.is_wicket_this_ball;
+                pitch_events.push_back(ev);
+            }
+
+            if (ball_log.is_open()) {
+                ball_log << "Over " << current_over + 1
+                         << "." << (is_wide_ball ? std::string("W") : std::to_string(legal_balls + 1))
+                         << " | " << (current_bowler ? current_bowler->getName() : "?")
+                         << " -> " << (striker ? striker->getName() : "?")
+                         << " | " << outcome_str
+                         << " | Score: " << total_runs << "/" << wickets
+                         << "\n";
+            }
 
             context.ball_in_air = false;
             pthread_cond_broadcast(&context.umpire_cv);
             pthread_mutex_unlock(&context.field_mutex);
 
-            current_ball++;
-            std::cout << "Over " << current_over + 1 << "." << current_ball << " - Score: " << total_runs << "/" << wickets << std::endl;
+            if (!is_wide_ball) {
+                legal_balls++;
+                current_ball++;
+            }
+            total_balls++;
+
+            std::cout << "Umpire: Score Update - " << total_runs << "/" << wickets << (is_wide_ball ? " (WIDE)" : "") << "\n";
         }
 
         current_over++;
         current_ball = 0;
+        std::cout << "Umpire: Over " << current_over << " complete. Rotating strike and assigning new bowler.\n";
 
         if (striker && non_striker) {
             pthread_mutex_lock(&context.roster_mutex);
             striker->setStriker(false);
             non_striker->setStriker(true);
             std::swap(striker, non_striker);
+            maybeRecordBatStart(striker);
             pthread_cond_broadcast(&context.roster_cv);
             pthread_mutex_unlock(&context.roster_mutex);
         }
 
+        if (current_bowler)
+            current_bowler->addOverBowled(total_runs - over_start_runs);
+
+        // 3. Match Phase Evaluation: Escalate match intensity for death overs
+        match_intensity = (current_over >= target_overs - DEATH_OVERS_THRESHOLD)
+                          ? MatchIntensity::HIGH
+                          : MatchIntensity::NORMAL;
+
+        if (match_intensity == MatchIntensity::HIGH)
+            std::cout << "Umpire: Death overs threshold reached. Match intensity is HIGH.\n";
+
         int next_bowler_idx = -1;
         for (size_t i = 0; i < bowling_team.size(); ++i) {
             if (bowling_team[i] == current_bowler) {
-                next_bowler_idx = (i + 1) % bowling_team.size();
+                next_bowler_idx = static_cast<int>((i + 1) % bowling_team.size());
                 break;
             }
         }
-
         if (next_bowler_idx != -1) {
+            bool rotated = false;
             for (size_t i = 0; i < bowling_team.size(); ++i) {
-                int check_idx = (next_bowler_idx + i) % bowling_team.size();
-                if (bowling_team[check_idx]->getRole() == PlayerRole::BOWLER) {
+                size_t idx = (static_cast<size_t>(next_bowler_idx) + i) % bowling_team.size();
+                Player* candidate = bowling_team[idx];
+                if (!isBowler(candidate)) continue;
+                Bowler* b = dynamic_cast<Bowler*>(candidate);
+                if (!b) continue;
+                int remaining = b->getMaxOvers() - b->getOversBowled();
+                if (remaining <= 0) continue;
+
+                if (match_intensity == MatchIntensity::HIGH) {
+                    if (!candidate->isDeathSpecialist()) continue;
+                } else {
+                    if (candidate->isDeathSpecialist() && remaining < DEATH_OVERS_THRESHOLD) continue;
+                }
+
+                if (current_bowler) current_bowler->setCurrentlyBowling(false);
+                current_bowler = b;
+                current_bowler->setCurrentlyBowling(true);
+                rotated = true;
+                break;
+            }
+            
+            if (!rotated) {
+                for (size_t i = 0; i < bowling_team.size(); ++i) {
+                    size_t idx = (static_cast<size_t>(next_bowler_idx) + i) % bowling_team.size();
+                    Player* candidate = bowling_team[idx];
+                    if (!isBowler(candidate)) continue;
+                    Bowler* b = dynamic_cast<Bowler*>(candidate);
+                    if (!b) continue;
+                    int remaining = b->getMaxOvers() - b->getOversBowled();
+                    if (remaining <= 0) continue;
                     if (current_bowler) current_bowler->setCurrentlyBowling(false);
-                    current_bowler = dynamic_cast<Bowler*>(bowling_team[check_idx]);
-                    if (current_bowler) current_bowler->setCurrentlyBowling(true);
+                    current_bowler = b;
+                    current_bowler->setCurrentlyBowling(true);
                     break;
                 }
             }
@@ -207,6 +323,7 @@ bool Match::run(int num_overs) {
     }
 
     context.match_active = false;
+
     pthread_mutex_lock(&context.pitch_mutex);
     pthread_cond_broadcast(&context.pitch_cv);
     pthread_mutex_unlock(&context.pitch_mutex);
@@ -223,14 +340,96 @@ bool Match::run(int num_overs) {
     for (auto player : batting_team) player->joinThread();
     for (auto player : bowling_team) player->joinThread();
 
+    scheduler->computeAndLog("logs/waiting_times.txt");
+
+    if (ball_log.is_open()) {
+        ball_log << "--- End of " << mode_str << " innings | "
+                 << batting_team_name << " scored " << total_runs
+                 << "/" << wickets << " in " << current_over << " over(s) ---\n";
+    }
+
+    savePitchGanttChart("logs/pitch_gantt.txt", mode);
+
+    std::cout << "\nMatch Engine: Innings concluded. " << batting_team_name << " scored "
+              << total_runs << "/" << wickets
+              << " in " << current_over << " over(s) ["
+              << mode_str << " scheduling].\n";
+
     return true;
 }
 
-const std::vector<Player*>& Match::getBattingTeam() const { return batting_team; }
-const std::vector<Player*>& Match::getBowlingTeam() const { return bowling_team; }
+void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode) const {
+    std::ofstream out(filepath, std::ios::app);
+    if (!out.is_open()) return;
+
+    const std::string mode_str = (mode == SchedulerMode::FCFS) ? "FCFS" : "SJF";
+    out << "\n======= Pitch-Resource Gantt Chart | " << mode_str
+        << " | " << batting_team_name << " bat =======\n"
+        << "Legend: 'B' = bowler holds pitch_mutex (delivers)\n"
+        << "        '#' = batsman holds pitch_mutex (plays shot)\n"
+        << "        'W' = wide delivery  '|' = over boundary\n"
+        << "Each column = one pitch-mutex acquisition (2 per legal ball + wides).\n\n";
+
+    std::vector<std::string> all_names;
+    std::set<std::string>    seen;
+    for (const auto& ev : pitch_events) {
+        if (!seen.count(ev.bowler))  { all_names.push_back(ev.bowler);  seen.insert(ev.bowler);  }
+        if (!seen.count(ev.batsman)) { all_names.push_back(ev.batsman); seen.insert(ev.batsman); }
+    }
+
+    int name_w = 18;
+    for (const auto& n : all_names)
+        name_w = std::max(name_w, static_cast<int>(n.size()) + 2);
+
+    out << std::left << std::setw(name_w) << "Over#";
+    int prev_over = -1;
+    for (const auto& ev : pitch_events) {
+        if (ev.over != prev_over) {
+            std::string lbl = "|" + std::to_string(ev.over + 1);
+            out << std::setw(static_cast<int>(lbl.size())) << lbl;
+            prev_over = ev.over;
+        }
+        out << " ";
+    }
+    out << "\n";
+
+    for (const auto& nm : all_names) {
+        out << std::left << std::setw(name_w) << nm;
+        for (const auto& ev : pitch_events) {
+            char cell = '.';
+            if (ev.bowler == nm) {
+                cell = ev.is_wide ? 'W' : 'B';
+            } else if (ev.batsman == nm && !ev.is_wide) {
+                cell = ev.is_wicket ? 'X' : '#';
+            }
+            out << cell;
+        }
+        out << "\n";
+    }
+    out << "\n";
+}
+
+void Match::setBattingOrder(const std::vector<int>& new_indices) {
+    if (new_indices.size() != batting_team.size()) return;
+    std::vector<Player*> temp;
+    temp.reserve(batting_team.size());
+    for (int idx : new_indices) temp.push_back(batting_team[idx]);
+    batting_team = temp;
+}
+
+void Match::setBowlingOrder(const std::vector<int>& new_indices) {
+    if (new_indices.size() != bowling_team.size()) return;
+    std::vector<Player*> temp;
+    temp.reserve(bowling_team.size());
+    for (int idx : new_indices) temp.push_back(bowling_team[idx]);
+    bowling_team = temp;
+}
+
+const std::vector<Player*>& Match::getBattingTeam()  const { return batting_team; }
+const std::vector<Player*>& Match::getBowlingTeam()  const { return bowling_team; }
 std::string Match::getBattingTeamName() const { return batting_team_name; }
 std::string Match::getBowlingTeamName() const { return bowling_team_name; }
 int Match::getCurrentOver() const { return current_over; }
 int Match::getCurrentBall() const { return current_ball; }
-int Match::getTotalRuns() const { return total_runs; }
-int Match::getWickets() const { return wickets; }
+int Match::getTotalRuns()   const { return total_runs; }
+int Match::getWickets()     const { return wickets; }

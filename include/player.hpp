@@ -15,10 +15,13 @@ enum class PlayerRole {
     WICKETKEEPER
 };
 
+// 1. Data payload passed between thread loops representing a single event
 struct BattingResult {
     BallData hit_ball;
     bool is_wicket;
     int hit_quarter;
+    int runs_scored; 
+    
 };
 
 struct PlayerStats {
@@ -48,6 +51,7 @@ protected:
     bool is_death_specialist;
     PlayerStats stats;
 
+    // 2. Thread state variables defining the player's current synchronization context
     pthread_t thread_id;
     MatchContext* context = nullptr;
     int fielding_quarter = -1;
@@ -55,7 +59,8 @@ protected:
     bool is_striker = false;
     bool is_fielding_team = false;
     bool is_out = false;
-    double wicket_prob_modifier = 0;
+
+    double wicket_prob_modifier = 1.0;
 
     static void* threadEntry(void* arg);
     virtual void threadLoop() = 0;
@@ -83,13 +88,16 @@ public:
 
     void setName(const std::string& name);
     void setPriority(int priority);
+
     void setContext(MatchContext* ctx);
     void setFieldingQuarter(int quarter);
     void setCurrentlyBowling(bool status);
     void setStriker(bool status);
     void setIsFieldingTeam(bool status);
-    void setWicketProbModifier(double modifier);
     void setOut(bool out);
+    void setWicketProbModifier(double modifier);
+    
+    // 3. Pthread lifecycle management wrappers
     void startThread();
     void joinThread();
 
@@ -129,7 +137,7 @@ protected:
     void threadLoop() override;
 
 public:
-    Bowler(const std::string& name, double strike_rate, double avg,
+    Bowler(const std::string& name, PlayerRole role, double strike_rate, double avg,
            int expected_balls, double economy, int max_overs,
            int thread_priority, bool is_death_specialist, const PlayerStats& stats);
 
@@ -145,4 +153,4 @@ public:
     void play() override;
 };
 
-#endif // PLAYER_HPP
+#endif 

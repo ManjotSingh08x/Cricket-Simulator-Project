@@ -53,10 +53,11 @@ Player* TeamLoader::parsePlayer(const std::vector<std::string>& lines) {
         else if (t.find("length_control=") == 0) stats.length_control = std::stod(getValue(t));
     }
 
-    if (role_str == "BATSMAN" || role_str == "ALL_ROUNDER" || role_str == "WICKETKEEPER") {
+    if (role_str == "BATSMAN" || role_str == "WICKETKEEPER") {
         return new Batsman(name, strike_rate, avg, expected_balls, thread_priority, is_death_specialist, stats);
-    } else if (role_str == "BOWLER") {
-        return new Bowler(name, strike_rate, avg, expected_balls, economy, max_overs, thread_priority, is_death_specialist, stats);
+    } else if (role_str == "BOWLER" || role_str == "ALL_ROUNDER") {
+        PlayerRole actual_role = (role_str == "ALL_ROUNDER") ? PlayerRole::ALL_ROUNDER : PlayerRole::BOWLER;
+        return new Bowler(name, actual_role, strike_rate, avg, expected_balls, economy, max_overs, thread_priority, is_death_specialist, stats);
     }
     
     std::cerr << "Unknown player role: " << role_str << "\n";
