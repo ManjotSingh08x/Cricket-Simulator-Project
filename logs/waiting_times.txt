@@ -1,0 +1,40 @@
+Cricket Simulator - Batting Scheduler Comparison
+(Time unit: balls faced  |  Middle order = positions 3-8)
+
+
+===== FCFS Batting Scheduler =====
+Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
+1   Yashasvi Jaiswal        25        36.2   0.04     0         0         0       
+2   Shubman Gill            30        38.4   0.03     0         3         3       
+3   Suryakumar Yadav        25        42.1   0.04     0         29        29      
+4   Rishabh Pant            20        26.4   0.05     0         47        47      
+5   Hardik Pandya           15        28.1   0.07     0         55        55      
+6   Rinku Singh             15        55.2   0.07     0         104       104     
+7   Axar Patel              10        20.5   0.10     0         DNB       -       
+8   Washington Sundar       10        18.2   0.10     0         DNB       -       
+9   Kuldeep Yadav           5         15.2   0.20     0         DNB       -       
+10  Jasprit Bumrah          5         18.4   0.20     0         DNB       -       
+11  Arshdeep Singh          5         20.1   0.20     0         DNB       -       
+Average waiting time all 39.67
+Average waiting time middle 58.75
+
+
+===== SJF Batting Scheduler =====
+Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
+1   Kuldeep Yadav           5         15.2   0.20     0         0         0       
+2   Jasprit Bumrah          5         18.4   0.20     0         1         1       
+3   Arshdeep Singh          5         20.1   0.20     0         1         1       
+4   Axar Patel              10        20.5   0.10     0         3         3       
+5   Washington Sundar       10        18.2   0.10     0         7         7       
+6   Hardik Pandya           15        28.1   0.07     0         53        53      
+7   Rinku Singh             15        55.2   0.07     0         97        97      
+8   Rishabh Pant            20        26.4   0.05     0         119       119     
+9   Yashasvi Jaiswal        25        36.2   0.04     0         DNB       -       
+10  Suryakumar Yadav        25        42.1   0.04     0         DNB       -       
+11  Shubman Gill            30        38.4   0.03     0         DNB       -       
+Average waiting time all 35.12
+Average waiting time middle 46.67
+
+Avg FCFS 68.67
+Avg SJF 89.67
+

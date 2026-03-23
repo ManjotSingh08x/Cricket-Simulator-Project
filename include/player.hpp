@@ -61,6 +61,8 @@ protected:
     bool is_out = false;
 
     double wicket_prob_modifier = 1.0;
+    int runs_scored = 0;
+    int balls_faced = 0;
 
     static void* threadEntry(void* arg);
     virtual void threadLoop() = 0;
