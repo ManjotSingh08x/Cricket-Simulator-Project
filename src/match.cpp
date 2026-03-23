@@ -358,6 +358,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     return true;
 }
 
+// 4. Gantt Chart Generation: Map sequential thread mutex acquisitions to a visual timeline
 void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode) const {
     std::ofstream out(filepath, std::ios::app);
     if (!out.is_open()) return;
@@ -365,10 +366,14 @@ void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode)
     const std::string mode_str = (mode == SchedulerMode::FCFS) ? "FCFS" : "SJF";
     out << "\n======= Pitch-Resource Gantt Chart | " << mode_str
         << " | " << batting_team_name << " bat =======\n"
-        << "Legend: 'B' = bowler holds pitch_mutex (delivers)\n"
-        << "        '#' = batsman holds pitch_mutex (plays shot)\n"
-        << "        'W' = wide delivery  '|' = over boundary\n"
-        << "Each column = one pitch-mutex acquisition (2 per legal ball + wides).\n\n";
+        << "Legend (each delivery = 2 columns, left=bowler acquires, right=batsman acquires):\n"
+        << "  'B' = bowler holds pitch_mutex - legal delivery\n"
+        << "  'W' = bowler holds pitch_mutex - wide delivery\n"
+        << "  '#' = batsman holds pitch_mutex - plays shot\n"
+        << "  'X' = batsman holds pitch_mutex - plays and is OUT\n"
+        << "  'w' = batsman holds pitch_mutex - acknowledges wide (no shot)\n"
+        << "  '.' = not holding\n"
+        << "  '|' = over boundary (ruler row 1)  '1'-'9','A'-'K' = over number (ruler row 2)\n\n";
 
     std::vector<std::string> all_names;
     std::set<std::string>    seen;
@@ -381,26 +386,62 @@ void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode)
     for (const auto& n : all_names)
         name_w = std::max(name_w, static_cast<int>(n.size()) + 2);
 
+    enum SlotPhase { BOWLER_PHASE, BATSMAN_PHASE };
+    struct Slot {
+        const PitchBallEvent* ev;
+        SlotPhase phase;
+    };
+    std::vector<Slot> slots;
+    slots.reserve(pitch_events.size() * 2);
+    for (const auto& ev : pitch_events) {
+        slots.push_back({&ev, BOWLER_PHASE});
+        slots.push_back({&ev, BATSMAN_PHASE});
+    }
+
     out << std::left << std::setw(name_w) << "Over#";
     int prev_over = -1;
-    for (const auto& ev : pitch_events) {
-        if (ev.over != prev_over) {
-            std::string lbl = "|" + std::to_string(ev.over + 1);
-            out << std::setw(static_cast<int>(lbl.size())) << lbl;
-            prev_over = ev.over;
+    for (const auto& sl : slots) {
+        if (sl.phase == BOWLER_PHASE && sl.ev->over != prev_over) {
+            out << '|';
+            prev_over = sl.ev->over;
+        } else {
+            out << ' ';
         }
-        out << " ";
+    }
+    out << "\n";
+
+    out << std::left << std::setw(name_w) << "";
+    prev_over = -1;
+    for (const auto& sl : slots) {
+        if (sl.phase == BOWLER_PHASE && sl.ev->over != prev_over) {
+            int over_1idx = sl.ev->over + 1;
+            char disp = (over_1idx <= 9)
+                        ? static_cast<char>('0' + over_1idx)
+                        : static_cast<char>('A' + (over_1idx - 10));
+            out << disp;
+            prev_over = sl.ev->over;
+        } else {
+            out << ' ';
+        }
     }
     out << "\n";
 
     for (const auto& nm : all_names) {
         out << std::left << std::setw(name_w) << nm;
-        for (const auto& ev : pitch_events) {
+        for (const auto& sl : slots) {
             char cell = '.';
-            if (ev.bowler == nm) {
-                cell = ev.is_wide ? 'W' : 'B';
-            } else if (ev.batsman == nm && !ev.is_wide) {
-                cell = ev.is_wicket ? 'X' : '#';
+            if (sl.phase == BOWLER_PHASE) {
+                if (sl.ev->bowler == nm)
+                    cell = sl.ev->is_wide ? 'W' : 'B';
+            } else {
+                if (sl.ev->batsman == nm) {
+                    if (sl.ev->is_wide)
+                        cell = 'w';
+                    else if (sl.ev->is_wicket)
+                        cell = 'X';
+                    else
+                        cell = '#';
+                }
             }
             out << cell;
         }
