@@ -15,15 +15,13 @@ enum class PlayerRole {
     WICKETKEEPER
 };
 
-// 1. Data payload passed between thread loops representing a single event
+
 struct BattingResult {
     BallData hit_ball;
     bool is_wicket;
     int hit_quarter;
-    int runs_scored; 
-    
+    int runs_scored;   
 };
-
 struct PlayerStats {
     double fitness = 0.0;
     double catching_efficiency = 0.0;
@@ -51,7 +49,6 @@ protected:
     bool is_death_specialist;
     PlayerStats stats;
 
-    // 2. Thread state variables defining the player's current synchronization context
     pthread_t thread_id;
     MatchContext* context = nullptr;
     int fielding_quarter = -1;
@@ -61,8 +58,22 @@ protected:
     bool is_out = false;
 
     double wicket_prob_modifier = 1.0;
+
     int runs_scored = 0;
     int balls_faced = 0;
+    DeadlockState* dd_state_ = nullptr;
+    int            dd_idx_   = -1;
+
+    
+    void ddReq(int res);
+
+    void ddAcq(int res);
+
+    void ddRel(int res);
+    
+    void ddCondWaitEnter(int res) { ddRel(res); }
+
+    void ddCondWaitExit(int res)  { ddAcq(res); }
 
     static void* threadEntry(void* arg);
     virtual void threadLoop() = 0;
@@ -91,25 +102,28 @@ public:
     void setName(const std::string& name);
     void setPriority(int priority);
 
+    void addRuns(int runs);   
+    void addBall();         
+    int  getRunsScored() const;
+    int  getBallsFaced() const;
+
     void setContext(MatchContext* ctx);
+    void setDeadlockState(DeadlockState* dd);
     void setFieldingQuarter(int quarter);
     void setCurrentlyBowling(bool status);
     void setStriker(bool status);
     void setIsFieldingTeam(bool status);
     void setOut(bool out);
     void setWicketProbModifier(double modifier);
-    
-    // 3. Pthread lifecycle management wrappers
     void startThread();
     void joinThread();
+
 
     virtual void play() = 0;
 };
 
 class Batsman : public Player {
 private:
-    int runs_scored = 0;
-    int balls_faced = 0;
 
 protected:
     void threadLoop() override;
@@ -117,12 +131,6 @@ protected:
 public:
     Batsman(const std::string& name, double strike_rate, double avg,
             int expected_balls, int thread_priority, bool is_death_specialist, const PlayerStats& stats);
-
-    int getRunsScored() const;
-    int getBallsFaced() const;
-
-    void addRuns(int runs);
-    void addBall();
 
     void play() override;
 };

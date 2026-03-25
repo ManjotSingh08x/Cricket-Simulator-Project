@@ -22,6 +22,7 @@ const PlayerStats& Player::getStats() const { return stats; }
 void Player::setName(const std::string& name) { this->name = name; }
 void Player::setPriority(int priority) { this->thread_priority = priority; }
 void Player::setContext(MatchContext* ctx) { context = ctx; }
+void Player::setDeadlockState(DeadlockState* dd) { dd_state_ = dd; }
 void Player::setFieldingQuarter(int quarter) { fielding_quarter = quarter; }
 void Player::setCurrentlyBowling(bool status) { is_currently_bowling = status; }
 void Player::setStriker(bool status) { is_striker = status; }
@@ -29,6 +30,10 @@ void Player::setOut(bool out) { is_out = out; }
 void Player::setIsFieldingTeam(bool status) {is_fielding_team = status;}
 void Player::setWicketProbModifier(double modifier) { wicket_prob_modifier = modifier; }
 
+void Player::addRuns(int runs) { runs_scored += runs; }
+void Player::addBall()         { balls_faced++; }
+int  Player::getRunsScored() const { return runs_scored; }
+int  Player::getBallsFaced()  const { return balls_faced; }
 
 void Player::startThread() {
     pthread_create(&thread_id, nullptr, Player::threadEntry, this);
@@ -40,8 +45,33 @@ void Player::joinThread() {
 
 void* Player::threadEntry(void* arg) {
     Player* player = static_cast<Player*>(arg);
+    
+    if (player->dd_state_) {
+        const char* type;
+        if (!player->is_fielding_team)            type = "BATSMAN";
+        else if (player->is_currently_bowling)    type = "BOWLER";
+        else                                      type = "FIELDER";
+        player->dd_idx_ = player->dd_state_->registerThread(
+            player->name.c_str(), type);
+    }
+    
     player->threadLoop();
     return nullptr;
+}
+
+void Player::ddReq(int res) {
+    if (dd_state_ && dd_idx_ >= 0)
+        dd_state_->request[dd_idx_][res] = 1;
+}
+void Player::ddAcq(int res) {
+    if (dd_state_ && dd_idx_ >= 0) {
+        dd_state_->alloc  [dd_idx_][res] = 1;
+        dd_state_->request[dd_idx_][res] = 0;
+    }
+}
+void Player::ddRel(int res) {
+    if (dd_state_ && dd_idx_ >= 0)
+        dd_state_->alloc[dd_idx_][res] = 0;
 }
 
 BallData Player::calculateBowling(const PlayerStats& bowler_stats) {
@@ -61,7 +91,7 @@ BallData Player::calculateBowling(const PlayerStats& bowler_stats) {
 }
 
 BattingResult Player::calculateBatting(const BallData& incoming_ball, const PlayerStats& batter_stats) {
-    // 1. Calculate hit outcomes based on bowler threat and batter skill distributions
+    // 1. Calculate hit outcomes based on bowler threat and batter skill distributions.
     thread_local std::mt19937 gen(std::random_device{}());
     std::uniform_int_distribution<> dis_quarter(0, 3);
     std::uniform_real_distribution<> dis_prob(0.0, 1.0);
@@ -128,13 +158,18 @@ void Player::fielderThreadLoop() {
     std::mt19937 gen(rd());
 
     while (context->match_active) {
+        ddReq(DeadlockState::RES_FIELD);
         pthread_mutex_lock(&context->field_mutex);
+        ddAcq(DeadlockState::RES_FIELD);
 
         while (!context->ball_in_air && context->match_active) {
+            ddCondWaitEnter(DeadlockState::RES_FIELD);
             pthread_cond_wait(&context->field_cv, &context->field_mutex);
+            ddCondWaitExit(DeadlockState::RES_FIELD);
         }
 
         if (!context->match_active) {
+            ddRel(DeadlockState::RES_FIELD);
             pthread_mutex_unlock(&context->field_mutex);
             break;
         }
@@ -144,6 +179,7 @@ void Player::fielderThreadLoop() {
 
             if (caught) {
                 context->is_wicket_this_ball = true;
+                context->is_caught_this_ball = true;
                 context->ball_dead = true; 
                 context->runs_scored_this_ball = 0;
                 std::cout << "Field - " << name << ": Ball caught out of the air.\n";
@@ -157,12 +193,15 @@ void Player::fielderThreadLoop() {
             pthread_cond_broadcast(&context->umpire_cv);
         }
 
-        // 2. Barrier synchronization: fielders await umpire evaluation before proceeding
+        // 2. Barrier synchronization: fielders await umpire evaluation before proceeding.
         while (context->ball_in_air && context->match_active) {
+            ddCondWaitEnter(DeadlockState::RES_FIELD);
             pthread_cond_wait(&context->umpire_cv, &context->field_mutex);
+            ddCondWaitExit(DeadlockState::RES_FIELD);
         }
         
         if(!context->match_active){
+            ddRel(DeadlockState::RES_FIELD);
             pthread_mutex_unlock(&context->field_mutex);
             break;
         }
@@ -173,48 +212,63 @@ void Player::fielderThreadLoop() {
             pthread_cond_broadcast(&context->umpire_cv);
         }
         
+        ddRel(DeadlockState::RES_FIELD);
         pthread_mutex_unlock(&context->field_mutex);
     }
 }
 
 void Player::batsmanThreadLoop(){
     while (context && context->match_active) {
+        ddReq(DeadlockState::RES_ROSTER);
         pthread_mutex_lock(&context->roster_mutex);
+        ddAcq(DeadlockState::RES_ROSTER);
         
         while (!is_striker && context->match_active){
+            ddCondWaitEnter(DeadlockState::RES_ROSTER);
             pthread_cond_wait(&context->roster_cv, &context->roster_mutex);
+            ddCondWaitExit(DeadlockState::RES_ROSTER);
         }
+        ddRel(DeadlockState::RES_ROSTER);
         pthread_mutex_unlock(&context->roster_mutex);
         
         if (!context->match_active) break;
         
+        ddReq(DeadlockState::RES_PITCH);
         pthread_mutex_lock(&context->pitch_mutex);
+        ddAcq(DeadlockState::RES_PITCH);
         
         while ((!context->ball_delivered || !is_striker) && context->match_active) {
+            ddCondWaitEnter(DeadlockState::RES_PITCH);
             pthread_cond_wait(&context->pitch_cv, &context->pitch_mutex);
+            ddCondWaitExit(DeadlockState::RES_PITCH);
         }
         
         if (!context->match_active) {
+            ddRel(DeadlockState::RES_PITCH);
             pthread_mutex_unlock(&context->pitch_mutex);
             break;
         }
         
         context->ball_delivered = false;
+        ddRel(DeadlockState::RES_PITCH);
         pthread_mutex_unlock(&context->pitch_mutex);
 
+        ddReq(DeadlockState::RES_FIELD);
         pthread_mutex_lock(&context->field_mutex);
+        ddAcq(DeadlockState::RES_FIELD);
 
-        // 3. Wide ball edge case: bypass batting calculations but trigger fielding sequence
+        // 3. Wide ball edge case: bypass batting calculations but trigger fielding sequence.
         if (context->current_ball.is_wide) {
             std::cout << "Bat - " << name << ": Wide ball detected, skipping shot.\n";
             context->is_wicket_this_ball   = false;
-            context->runs_scored_this_ball = 1;
+            context->runs_scored_this_ball = 1; 
             context->hit_quarter           = -1;
             context->fielders_pending      = 10;
             context->fielders_ready        = 0;
-            context->ball_dead             = true;
+            context->ball_dead             = true; 
             context->ball_in_air           = true;
             pthread_cond_broadcast(&context->field_cv);
+            ddRel(DeadlockState::RES_FIELD);
             pthread_mutex_unlock(&context->field_mutex);
             continue;
         }
@@ -233,6 +287,7 @@ void Player::batsmanThreadLoop(){
         std::cout << "Bat - " << name << ": Ball hit to quarter " << context->hit_quarter << " (Wicket: " << b_result.is_wicket << ", Runs: " << b_result.runs_scored << ").\n";
         pthread_cond_broadcast(&context->field_cv);
         
+        ddRel(DeadlockState::RES_FIELD);
         pthread_mutex_unlock(&context->field_mutex);
     }
 }
@@ -240,12 +295,6 @@ void Player::batsmanThreadLoop(){
 Batsman::Batsman(const std::string& name, double strike_rate, double avg,
                  int expected_balls, int thread_priority, bool is_death_specialist, const PlayerStats& stats)
     : Player(name, PlayerRole::BATSMAN, strike_rate, avg, expected_balls, thread_priority, is_death_specialist, stats) {}
-
-int Batsman::getRunsScored() const { return runs_scored; }
-int Batsman::getBallsFaced() const { return balls_faced; }
-
-void Batsman::addRuns(int runs) { if (!is_out) runs_scored += runs; }
-void Batsman::addBall() { if (!is_out) balls_faced++; }
 
 void Batsman::play() {}
 void Batsman::threadLoop() {
@@ -287,13 +336,18 @@ void Bowler::threadLoop() {
     }
 
     while (context && context->match_active) {
+        ddReq(DeadlockState::RES_PITCH);
         pthread_mutex_lock(&context->pitch_mutex);
+        ddAcq(DeadlockState::RES_PITCH);
         
         while (!context->bowler_turn && context->match_active) {
+            ddCondWaitEnter(DeadlockState::RES_PITCH);
             pthread_cond_wait(&context->pitch_cv, &context->pitch_mutex);
+            ddCondWaitExit(DeadlockState::RES_PITCH);
         }
         
         if (!context->match_active) {
+            ddRel(DeadlockState::RES_PITCH);
             pthread_mutex_unlock(&context->pitch_mutex);
             break;
         }
@@ -304,6 +358,7 @@ void Bowler::threadLoop() {
         
         std::cout << "Bowl - " << name << ": Ball delivered.\n";
         pthread_cond_broadcast(&context->pitch_cv);
+        ddRel(DeadlockState::RES_PITCH);
         pthread_mutex_unlock(&context->pitch_mutex);
     }
 }

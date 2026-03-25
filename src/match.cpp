@@ -1,5 +1,6 @@
 #include "match.hpp"
 #include "loader.hpp"
+#include "umpire.hpp"
 #include <algorithm>
 #include <fstream>
 #include <iomanip>
@@ -72,7 +73,8 @@ bool Match::toss(const std::string& force_batting_team) {
             batting_team_name = "England"; bowling_team_name = "India";
         }
     }
-    std::cout << "Match Setup - Bowling Team: " << bowling_team_name << ", Batting Team: " << batting_team_name << "\n";
+    std::cout << "Match Setup - Bowling Team: " << bowling_team_name 
+              << ", Batting Team: " << batting_team_name << "\n";
     return true;
 }
 
@@ -87,10 +89,10 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     batted_set.clear();
     pitch_events.clear();
 
+    // 1. Match Initialization & Thread Spawning: Sets up scheduler, roles, and deadlock detection.
     scheduler = std::make_unique<BattingScheduler>(mode);
     batting_team = scheduler->schedule(batting_team);
 
-    // 1. Arrival Time Registration: All batsmen are considered to have arrived at t=0 for scheduling purposes
     for (auto player : batting_team)
         scheduler->recordArrival(player->getName(), 0);
 
@@ -133,22 +135,28 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     }
     std::cout << "Umpire: Initial bowler is " << current_bowler->getName() << "\n";
 
+    DeadlockDetector detector(&context, 10);
+    detector.start();
+
     for (auto player : batting_team) {
         player->setContext(&context);
+        player->setDeadlockState(&context.dd);
         player->setIsFieldingTeam(false);
         player->startThread();
     }
     for (auto player : bowling_team) {
         player->setContext(&context);
+        player->setDeadlockState(&context.dd);
         player->setIsFieldingTeam(true);
         player->startThread();
     }
     std::cout << "Match Engine: All player threads initialized and started.\n";
 
     while (current_over < target_overs && wickets < 10) {
-        int legal_balls = 0;
-        int over_start_runs = total_runs;
+        int legal_balls = 0;   
+        int over_start_runs = total_runs;   
         
+        // 2. Ball Resolution & Roster Management: Processes runs, wickets, and strike rotation.
         while (legal_balls < 6 && wickets < 10) {
             bool is_wide_ball = false;
             std::cout << "\nUmpire: Commencing Over " << current_over << ", Ball " << legal_balls + 1 << "\n";
@@ -160,6 +168,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
             context.ball_dead             = false;
             context.runs_scored_this_ball = 0;
             context.is_wicket_this_ball   = false;
+            context.is_caught_this_ball   = false;
             pthread_mutex_unlock(&context.field_mutex);
 
             pthread_mutex_lock(&context.pitch_mutex);
@@ -172,12 +181,20 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                 pthread_cond_wait(&context.umpire_cv, &context.field_mutex);
 
             is_wide_ball = context.current_ball.is_wide;
+
             std::string batsman_this_ball = striker ? striker->getName() : "?";
+            Player* ball_striker = striker;
 
             total_runs += context.runs_scored_this_ball;
+
             std::string outcome_str;
-            
             pthread_mutex_lock(&context.roster_mutex);
+
+            if (!is_wide_ball && ball_striker) {
+                ball_striker->addBall();
+                ball_striker->addRuns(context.runs_scored_this_ball);
+            }
+
             if (context.is_wicket_this_ball) {
                 wickets++;
                 outcome_str = "WICKET";
@@ -185,8 +202,6 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                     striker->setOut(true);
                     striker->setStriker(false);
                 }
-                
-                // 2. Roster Management: Inject next scheduled batsman into active striker slot
                 if (static_cast<size_t>(wickets + 1) < batting_team.size()) {
                     Player* next_p = batting_team[wickets + 1];
                     striker = next_p;
@@ -222,6 +237,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                 ev.is_wide     = is_wide_ball;
                 ev.runs        = context.runs_scored_this_ball;
                 ev.is_wicket   = context.is_wicket_this_ball;
+                ev.is_caught   = context.is_caught_this_ball;
                 pitch_events.push_back(ev);
             }
 
@@ -250,6 +266,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
 
         current_over++;
         current_ball = 0;
+
         std::cout << "Umpire: Over " << current_over << " complete. Rotating strike and assigning new bowler.\n";
 
         if (striker && non_striker) {
@@ -265,7 +282,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
         if (current_bowler)
             current_bowler->addOverBowled(total_runs - over_start_runs);
 
-        // 3. Match Phase Evaluation: Escalate match intensity for death overs
+        // 3. Phase Evaluation & Bowler Rotation: Manages death overs and strict consecutive bowler constraints.
         match_intensity = (current_over >= target_overs - DEATH_OVERS_THRESHOLD)
                           ? MatchIntensity::HIGH
                           : MatchIntensity::NORMAL;
@@ -273,6 +290,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
         if (match_intensity == MatchIntensity::HIGH)
             std::cout << "Umpire: Death overs threshold reached. Match intensity is HIGH.\n";
 
+        Bowler* outgoing_bowler = current_bowler;
         int next_bowler_idx = -1;
         for (size_t i = 0; i < bowling_team.size(); ++i) {
             if (bowling_team[i] == current_bowler) {
@@ -280,6 +298,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                 break;
             }
         }
+        
         if (next_bowler_idx != -1) {
             bool rotated = false;
             for (size_t i = 0; i < bowling_team.size(); ++i) {
@@ -288,6 +307,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                 if (!isBowler(candidate)) continue;
                 Bowler* b = dynamic_cast<Bowler*>(candidate);
                 if (!b) continue;
+                if (b == outgoing_bowler) continue;
                 int remaining = b->getMaxOvers() - b->getOversBowled();
                 if (remaining <= 0) continue;
 
@@ -311,13 +331,21 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                     if (!isBowler(candidate)) continue;
                     Bowler* b = dynamic_cast<Bowler*>(candidate);
                     if (!b) continue;
+                    if (b == outgoing_bowler) continue;
                     int remaining = b->getMaxOvers() - b->getOversBowled();
                     if (remaining <= 0) continue;
                     if (current_bowler) current_bowler->setCurrentlyBowling(false);
                     current_bowler = b;
                     current_bowler->setCurrentlyBowling(true);
+                    rotated = true;
                     break;
                 }
+            }
+            
+            if (!rotated) {
+                std::cout << "Umpire: Warning - No other eligible bowler. "
+                          << (outgoing_bowler ? outgoing_bowler->getName() : "?")
+                          << " must bowl consecutive overs.\n";
             }
         }
     }
@@ -340,6 +368,9 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     for (auto player : batting_team) player->joinThread();
     for (auto player : bowling_team) player->joinThread();
 
+    context.dd.active = false;
+    detector.join();
+
     scheduler->computeAndLog("logs/waiting_times.txt");
 
     if (ball_log.is_open()) {
@@ -358,7 +389,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     return true;
 }
 
-// 4. Gantt Chart Generation: Map sequential thread mutex acquisitions to a visual timeline
+// 4. Gantt Chart Generation: Maps sequential pitch acquisitions for visual deadlock/timeline analysis.
 void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode) const {
     std::ofstream out(filepath, std::ios::app);
     if (!out.is_open()) return;
@@ -370,7 +401,8 @@ void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode)
         << "  'B' = bowler holds pitch_mutex - legal delivery\n"
         << "  'W' = bowler holds pitch_mutex - wide delivery\n"
         << "  '#' = batsman holds pitch_mutex - plays shot\n"
-        << "  'X' = batsman holds pitch_mutex - plays and is OUT\n"
+        << "  'X' = batsman holds pitch_mutex - plays and is OUT (bowled/LBW/other)\n"
+        << "  'C' = batsman holds pitch_mutex - plays and is OUT (caught)\n"
         << "  'w' = batsman holds pitch_mutex - acknowledges wide (no shot)\n"
         << "  '.' = not holding\n"
         << "  '|' = over boundary (ruler row 1)  '1'-'9','A'-'K' = over number (ruler row 2)\n\n";
@@ -437,6 +469,8 @@ void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode)
                 if (sl.ev->batsman == nm) {
                     if (sl.ev->is_wide)
                         cell = 'w';
+                    else if (sl.ev->is_caught)
+                        cell = 'C';
                     else if (sl.ev->is_wicket)
                         cell = 'X';
                     else

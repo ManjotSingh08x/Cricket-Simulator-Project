@@ -23,6 +23,7 @@ struct PitchBallEvent {
     bool is_wide;
     int  runs;
     bool is_wicket;
+    bool is_caught;
 };
 
 class Match {

@@ -1,6 +1,6 @@
 build/
-# logs/*.txt
-# logs/*.log
+logs/*.txt
+logs/*.log
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
