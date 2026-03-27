@@ -1,40 +1,74 @@
-Cricket Simulator - Batting Scheduler Comparison
-(Time unit: balls faced  |  Middle order = positions 3-8)
+Cricket Simulator: Batting Scheduler Comparison
+(Time unit: balls faced | Middle order = positions 3-8)
 
 
-===== FCFS Batting Scheduler =====
+------- FCFS Batting Scheduler -------
 Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
 1   Phil Salt               25        35.4   0.04     0         0         0       
-2   Jos Buttler             30        34.8   0.03     0         6         6       
-3   Harry Brook             25        31.2   0.04     0         24        24      
-4   Ben Duckett             25        30.1   0.04     0         73        73      
-5   Will Jacks              20        26.5   0.05     0         102       102     
-6   Sam Curran              15        22.4   0.07     0         119       119     
-7   Jacob Bethell           15        20.5   0.07     0         126       126     
+2   Jos Buttler             30        34.8   0.03     0         5         5       
+3   Harry Brook             25        31.2   0.04     0         37        37      
+4   Ben Duckett             25        30.1   0.04     0         90        90      
+5   Will Jacks              20        26.5   0.05     0         101       101     
+6   Sam Curran              15        22.4   0.07     0         DNB       -       
+7   Jacob Bethell           15        20.5   0.07     0         DNB       -       
 8   Adil Rashid             5         21.2   0.20     0         DNB       -       
 9   Jofra Archer            5         20.5   0.20     0         DNB       -       
 10  Luke Wood               5         26.4   0.20     0         DNB       -       
 11  Jamie Overton           10        18.5   0.10     0         DNB       -       
-Average waiting time all 64.29
-Average waiting time middle 88.80
+Average waiting time all 46.60
+Average waiting time middle 76.00
 
 
-===== SJF Batting Scheduler =====
+------- SJF Batting Scheduler -------
+Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
+1   Adil Rashid             5         21.2   0.20     0         0         0       
+2   Jofra Archer            5         20.5   0.20     0         2         2       
+3   Luke Wood               5         26.4   0.20     0         2         2       
+4   Jamie Overton           10        18.5   0.10     0         8         8       
+5   Sam Curran              15        22.4   0.07     0         15        15      
+6   Jacob Bethell           15        20.5   0.07     0         33        33      
+7   Will Jacks              20        26.5   0.05     0         37        37      
+8   Phil Salt               25        35.4   0.04     0         54        54      
+9   Harry Brook             25        31.2   0.04     0         113       113     
+10  Ben Duckett             25        30.1   0.04     0         119       119     
+11  Jos Buttler             30        34.8   0.03     0         DNB       -       
+Average waiting time all 38.30
+Average waiting time middle 24.83
+
+Avg FCFS 57.00
+Avg SJF 80.75
+
+
+------- SJF Batting Scheduler -------
 Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
 1   Adil Rashid             5         21.2   0.20     0         0         0       
 2   Jofra Archer            5         20.5   0.20     0         1         1       
-3   Luke Wood               5         26.4   0.20     0         1         1       
-4   Jamie Overton           10        18.5   0.10     0         6         6       
-5   Sam Curran              15        22.4   0.07     0         7         7       
-6   Jacob Bethell           15        20.5   0.07     0         14        14      
-7   Will Jacks              20        26.5   0.05     0         25        25      
-8   Phil Salt               25        35.4   0.04     0         35        35      
-9   Harry Brook             25        31.2   0.04     0         78        78      
-10  Ben Duckett             25        30.1   0.04     0         86        86      
-11  Jos Buttler             30        34.8   0.03     0         108       108     
-Average waiting time all 32.82
-Average waiting time middle 14.67
+3   Luke Wood               5         26.4   0.20     0         4         4       
+4   Jamie Overton           10        18.5   0.10     0         5         5       
+5   Sam Curran              15        22.4   0.07     0         9         9       
+6   Jacob Bethell           15        20.5   0.07     0         29        29      
+7   Will Jacks              20        26.5   0.05     0         32        32      
+8   Phil Salt               25        35.4   0.04     0         38        38      
+9   Harry Brook             25        31.2   0.04     0         42        42      
+10  Ben Duckett             25        30.1   0.04     0         63        63      
+11  Jos Buttler             30        34.8   0.03     0         80        80      
+Average waiting time all 27.55
+Average waiting time middle 19.50
 
-Avg FCFS 64.29
-Avg SJF 50.43
+
+------- SJF Batting Scheduler -------
+Pos Name                    ExpBalls  Avg    Modifier Arrived@  BatAt@    Wait    
+1   Kuldeep Yadav           5         15.2   0.20     0         0         0       
+2   Jasprit Bumrah          5         18.4   0.20     0         2         2       
+3   Arshdeep Singh          5         20.1   0.20     0         2         2       
+4   Axar Patel              10        20.5   0.10     0         3         3       
+5   Washington Sundar       10        18.2   0.10     0         11        11      
+6   Hardik Pandya           15        28.1   0.07     0         38        38      
+7   Rinku Singh             15        55.2   0.07     0         44        44      
+8   Rishabh Pant            20        26.4   0.05     0         58        58      
+9   Yashasvi Jaiswal        25        36.2   0.04     0         59        59      
+10  Suryakumar Yadav        25        42.1   0.04     0         64        64      
+11  Shubman Gill            30        38.4   0.03     0         77        77      
+Average waiting time all 32.55
+Average waiting time middle 26.00
 

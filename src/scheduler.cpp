@@ -77,7 +77,7 @@ double BattingScheduler::computeAndLog(const string& filepath) const{
 
     string mode_str = (mode==SchedulerMode::FCFS)?"FCFS":"SJF";
 
-    out<<endl<<"===== "<<mode_str<<" Batting Scheduler ====="<<endl;
+    out<<endl<<"------- "<<mode_str<<" Batting Scheduler -------"<<endl;
     out<<left
        <<setw(4)<<"Pos"
        <<setw(24)<<"Name"

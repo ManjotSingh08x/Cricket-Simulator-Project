@@ -73,9 +73,17 @@ bool Match::toss(const std::string& force_batting_team) {
             batting_team_name = "England"; bowling_team_name = "India";
         }
     }
-    std::cout << "Match Setup - Bowling Team: " << bowling_team_name 
-              << ", Batting Team: " << batting_team_name << "\n";
+    std::cout << "Match Setup: Bowling Team is " << bowling_team_name
+              << ", Batting Team is " << batting_team_name << "\n";
     return true;
+}
+
+void Match::setTargetRuns(int target) {
+    target_runs = target;
+}
+
+void Match::setDeadlockEnabled(bool enabled) {
+    deadlock_enabled_ = enabled;
 }
 
 bool Match::run(int num_overs, SchedulerMode mode) {
@@ -98,7 +106,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
 
     std::ofstream ball_log("logs/ball_by_ball.txt", std::ios::app);
     const std::string mode_str = (mode == SchedulerMode::FCFS) ? "FCFS" : "SJF";
-    ball_log << "\n======= " << mode_str << " innings  |  " << batting_team_name << " bat =======\n";
+    ball_log << "\nInnings Log: " << mode_str << " | " << batting_team_name << " Batting\n\n";
 
     context.match_active  = true;
     context.ball_delivered = false;
@@ -133,33 +141,37 @@ bool Match::run(int num_overs, SchedulerMode mode) {
             quarter_assign++;
         }
     }
-    std::cout << "Umpire: Initial bowler is " << current_bowler->getName() << "\n";
+    std::cout << "Umpire: Opening bowler is " << current_bowler->getName() << "\n";
 
     DeadlockDetector detector(&context, 10);
-    detector.start();
+    if (deadlock_enabled_) {
+        detector.start();
+    }
 
     for (auto player : batting_team) {
         player->setContext(&context);
-        player->setDeadlockState(&context.dd);
+        if (deadlock_enabled_) player->setDeadlockState(&context.dd);
         player->setIsFieldingTeam(false);
         player->startThread();
     }
     for (auto player : bowling_team) {
         player->setContext(&context);
-        player->setDeadlockState(&context.dd);
+        if (deadlock_enabled_) player->setDeadlockState(&context.dd);
         player->setIsFieldingTeam(true);
         player->startThread();
     }
-    std::cout << "Match Engine: All player threads initialized and started.\n";
+    std::cout << "System: Player threads initialized and running.\n";
 
-    while (current_over < target_overs && wickets < 10) {
+    while (current_over < target_overs && wickets < 10 &&
+           (target_runs < 0 || total_runs < target_runs)) {
         int legal_balls = 0;   
         int over_start_runs = total_runs;   
         
         // 2. Ball Resolution & Roster Management: Processes runs, wickets, and strike rotation.
-        while (legal_balls < 6 && wickets < 10) {
+        while (legal_balls < 6 && wickets < 10 &&
+               (target_runs < 0 || total_runs < target_runs)) {
             bool is_wide_ball = false;
-            std::cout << "\nUmpire: Commencing Over " << current_over << ", Ball " << legal_balls + 1 << "\n";
+            std::cout << "\nUmpire: Commencing Over " << current_over << ", Ball " << legal_balls + 1 << ".\n";
 
             pthread_mutex_lock(&context.field_mutex);
             while (context.fielders_ready < 10 && context.match_active)
@@ -245,7 +257,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
                 ball_log << "Over " << current_over + 1
                          << "." << (is_wide_ball ? std::string("W") : std::to_string(legal_balls + 1))
                          << " | " << (current_bowler ? current_bowler->getName() : "?")
-                         << " -> " << (striker ? striker->getName() : "?")
+                         << " -> " << batsman_this_ball
                          << " | " << outcome_str
                          << " | Score: " << total_runs << "/" << wickets
                          << "\n";
@@ -277,6 +289,12 @@ bool Match::run(int num_overs, SchedulerMode mode) {
             maybeRecordBatStart(striker);
             pthread_cond_broadcast(&context.roster_cv);
             pthread_mutex_unlock(&context.roster_mutex);
+
+            pthread_mutex_lock(&context.pitch_mutex);
+            pthread_cond_broadcast(&context.pitch_cv);
+            pthread_mutex_unlock(&context.pitch_mutex);
+
+            std::cout << "Umpire: End-of-over strike swap completed.\n";
         }
 
         if (current_bowler)
@@ -343,7 +361,7 @@ bool Match::run(int num_overs, SchedulerMode mode) {
             }
             
             if (!rotated) {
-                std::cout << "Umpire: Warning - No other eligible bowler. "
+                std::cout << "Umpire: Warning - No other eligible bowler available. "
                           << (outgoing_bowler ? outgoing_bowler->getName() : "?")
                           << " must bowl consecutive overs.\n";
             }
@@ -368,15 +386,17 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     for (auto player : batting_team) player->joinThread();
     for (auto player : bowling_team) player->joinThread();
 
-    context.dd.active = false;
-    detector.join();
+    if (deadlock_enabled_) {
+        context.dd.active = false;
+        detector.join();
+    }
 
     scheduler->computeAndLog("logs/waiting_times.txt");
 
     if (ball_log.is_open()) {
-        ball_log << "--- End of " << mode_str << " innings | "
+        ball_log << "End of " << mode_str << " innings. "
                  << batting_team_name << " scored " << total_runs
-                 << "/" << wickets << " in " << current_over << " over(s) ---\n";
+                 << "/" << wickets << " in " << current_over << " over(s).\n";
     }
 
     savePitchGanttChart("logs/pitch_gantt.txt", mode);
@@ -389,14 +409,13 @@ bool Match::run(int num_overs, SchedulerMode mode) {
     return true;
 }
 
-// 4. Gantt Chart Generation: Maps sequential pitch acquisitions for visual deadlock/timeline analysis.
+// 4. Gantt Chart Generation: Maps sequential pitch acquisitions for visual timeline analysis.
 void Match::savePitchGanttChart(const std::string& filepath, SchedulerMode mode) const {
     std::ofstream out(filepath, std::ios::app);
     if (!out.is_open()) return;
 
     const std::string mode_str = (mode == SchedulerMode::FCFS) ? "FCFS" : "SJF";
-    out << "\n======= Pitch-Resource Gantt Chart | " << mode_str
-        << " | " << batting_team_name << " bat =======\n"
+    out << "\nPitch-Resource Gantt Chart: " << mode_str << " | " << batting_team_name << " Batting\n"
         << "Legend (each delivery = 2 columns, left=bowler acquires, right=batsman acquires):\n"
         << "  'B' = bowler holds pitch_mutex - legal delivery\n"
         << "  'W' = bowler holds pitch_mutex - wide delivery\n"

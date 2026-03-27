@@ -3,12 +3,6 @@
 #include <cstring>
 #include <pthread.h>
 
-struct BallData {
-    double speed = 0.0;
-    double swing = 0.0;
-    double spin = 0.0;
-    bool is_wide;
-};
 struct DeadlockState {
     static constexpr int MAX_THREADS   = 24;
     static constexpr int NUM_RESOURCES = 3;
@@ -54,6 +48,12 @@ struct DeadlockState {
         pthread_mutex_unlock(&reg_mutex);
         return idx;
     }
+};
+struct BallData {
+    double speed = 0.0;
+    double swing = 0.0;
+    double spin  = 0.0;
+    bool   is_wide = false;
 };
 
 struct MatchContext {

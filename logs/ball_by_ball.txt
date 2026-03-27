@@ -1,262 +1,454 @@
-Cricket Simulator - Ball-by-Ball Log
+Cricket Simulator: Ball-by-Ball Log
 
 
-======= FCFS innings  |  England bat =======
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 1/0
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 2/0
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 2/0
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 8/0
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 12/0
-Over 1.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 13/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 15/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 15/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 16/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 16/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 16/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 18/0
-Over 2.W | Axar Patel -> Jos Buttler | WIDE +1 | Score: 21/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 21/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 23/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 25/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 25/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 31/0
-Over 3.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 33/0
-Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 33/0
-Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 36/0
-Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 37/0
-Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 38/0
-Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 39/0
-Over 4.W | Kuldeep Yadav -> Harry Brook | WICKET | Score: 39/1
-Over 4.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 45/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 46/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 47/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 49/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 49/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 51/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 52/1
-Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 52/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 56/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 60/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 61/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 62/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 62/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 66/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 67/1
-Over 6.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 68/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 68/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 69/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 70/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 71/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 71/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 72/1
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 74/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 77/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 77/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 77/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 80/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 80/1
-Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 81/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 83/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 83/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 87/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 93/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 94/1
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 98/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 98/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 102/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 104/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 110/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 111/1
-Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 112/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 112/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 113/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 114/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 114/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 114/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 116/1
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 117/1
-Over 12.W | Arshdeep Singh -> Ben Duckett | WICKET | Score: 117/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 117/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 118/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 119/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 120/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 124/2
-Over 12.W | Arshdeep Singh -> Ben Duckett | WIDE +1 | Score: 130/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 134/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 135/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 136/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 142/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 143/2
-Over 13.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 143/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 143/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 144/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 147/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 148/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 150/2
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 153/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 156/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 157/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 157/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 161/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 165/2
-Over 15.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 166/2
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 166/2
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 167/2
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 168/2
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 168/2
-Over 16.W | Kuldeep Yadav -> Will Jacks | WICKET | Score: 168/3
-Over 16.5 | Kuldeep Yadav -> Will Jacks | 2 run(s) | Score: 170/3
-Over 16.6 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 170/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 170/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 170/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 171/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 171/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 172/3
-Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 172/3
-Over 18.1 | Jasprit Bumrah -> Will Jacks | 2 run(s) | Score: 174/3
-Over 18.2 | Jasprit Bumrah -> Phil Salt | 1 run(s) [swap] | Score: 175/3
-Over 18.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 175/3
-Over 18.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 177/3
-Over 18.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 177/3
-Over 18.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 177/3
-Over 19.1 | Arshdeep Singh -> Will Jacks | 2 run(s) | Score: 179/3
-Over 19.2 | Arshdeep Singh -> Will Jacks | 4 run(s) | Score: 183/3
-Over 19.3 | Arshdeep Singh -> Sam Curran | WICKET | Score: 183/4
-Over 19.4 | Arshdeep Singh -> Sam Curran | 4 run(s) | Score: 187/4
-Over 19.5 | Arshdeep Singh -> Phil Salt | 1 run(s) [swap] | Score: 188/4
-Over 19.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 189/4
-Over 19.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 189/4
-Over 20.1 | Jasprit Bumrah -> Sam Curran | 0 run(s) | Score: 189/4
-Over 20.2 | Jasprit Bumrah -> Sam Curran | 0 run(s) | Score: 189/4
-Over 20.3 | Jasprit Bumrah -> Jacob Bethell | WICKET | Score: 189/5
-Over 20.4 | Jasprit Bumrah -> Jacob Bethell | 0 run(s) | Score: 189/5
-Over 20.5 | Jasprit Bumrah -> Jacob Bethell | 2 run(s) | Score: 191/5
-Over 20.6 | Jasprit Bumrah -> Jacob Bethell | 4 run(s) | Score: 195/5
---- End of FCFS innings | England scored 195/5 in 20 over(s) ---
+Innings Log: FCFS | England Batting
 
-======= SJF innings  |  England bat =======
-Over 1.W | Hardik Pandya -> Adil Rashid | WIDE +1 | Score: 2/0
-Over 1.W | Hardik Pandya -> Luke Wood | WICKET | Score: 2/1
-Over 1.W | Hardik Pandya -> Luke Wood | WIDE +1 | Score: 2/1
-Over 1.W | Hardik Pandya -> Luke Wood | WIDE +1 | Score: 6/1
-Over 1.W | Hardik Pandya -> Luke Wood | WIDE +1 | Score: 10/1
-Over 1.W | Hardik Pandya -> Luke Wood | WIDE +1 | Score: 11/1
-Over 2.W | Axar Patel -> Jamie Overton | WICKET | Score: 11/2
-Over 2.2 | Axar Patel -> Sam Curran | WICKET | Score: 11/3
-Over 2.3 | Axar Patel -> Sam Curran | 0 run(s) | Score: 11/3
-Over 2.4 | Axar Patel -> Sam Curran | 0 run(s) | Score: 11/3
-Over 2.5 | Axar Patel -> Luke Wood | 3 run(s) [swap] | Score: 14/3
-Over 2.W | Axar Patel -> Luke Wood | WIDE +1 | Score: 15/3
-Over 3.1 | Washington Sundar -> Sam Curran | 6 run(s) | Score: 21/3
-Over 3.2 | Washington Sundar -> Luke Wood | 3 run(s) [swap] | Score: 24/3
-Over 3.W | Washington Sundar -> Jacob Bethell | WICKET | Score: 24/4
-Over 3.4 | Washington Sundar -> Jacob Bethell | 0 run(s) | Score: 24/4
-Over 3.5 | Washington Sundar -> Jacob Bethell | 2 run(s) | Score: 26/4
-Over 3.6 | Washington Sundar -> Jacob Bethell | 0 run(s) | Score: 26/4
-Over 4.1 | Kuldeep Yadav -> Jacob Bethell | 1 run(s) [swap] | Score: 27/4
-Over 4.2 | Kuldeep Yadav -> Jacob Bethell | 6 run(s) | Score: 33/4
-Over 4.3 | Kuldeep Yadav -> Jacob Bethell | 0 run(s) | Score: 33/4
-Over 4.4 | Kuldeep Yadav -> Sam Curran | 1 run(s) [swap] | Score: 34/4
-Over 4.5 | Kuldeep Yadav -> Sam Curran | 0 run(s) | Score: 34/4
-Over 4.6 | Kuldeep Yadav -> Sam Curran | 2 run(s) | Score: 36/4
-Over 5.1 | Jasprit Bumrah -> Sam Curran | 1 run(s) [swap] | Score: 37/4
-Over 5.2 | Jasprit Bumrah -> Will Jacks | WICKET | Score: 37/5
-Over 5.3 | Jasprit Bumrah -> Will Jacks | 6 run(s) | Score: 43/5
-Over 5.W | Jasprit Bumrah -> Will Jacks | WIDE +1 | Score: 44/5
-Over 5.4 | Jasprit Bumrah -> Will Jacks | 0 run(s) | Score: 44/5
-Over 5.5 | Jasprit Bumrah -> Jacob Bethell | 1 run(s) [swap] | Score: 45/5
-Over 5.6 | Jasprit Bumrah -> Will Jacks | 1 run(s) [swap] | Score: 46/5
-Over 6.1 | Arshdeep Singh -> Jacob Bethell | 6 run(s) | Score: 52/5
-Over 6.2 | Arshdeep Singh -> Will Jacks | 1 run(s) [swap] | Score: 53/5
-Over 6.3 | Arshdeep Singh -> Will Jacks | 2 run(s) | Score: 55/5
-Over 6.4 | Arshdeep Singh -> Will Jacks | 4 run(s) | Score: 59/5
-Over 6.5 | Arshdeep Singh -> Phil Salt | WICKET | Score: 59/6
-Over 6.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 59/6
-Over 7.1 | Hardik Pandya -> Phil Salt | 3 run(s) [swap] | Score: 62/6
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 63/6
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 64/6
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 66/6
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 68/6
-Over 7.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 68/6
-Over 8.1 | Axar Patel -> Phil Salt | 1 run(s) [swap] | Score: 69/6
-Over 8.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 70/6
-Over 8.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 70/6
-Over 8.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 70/6
-Over 8.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 72/6
-Over 8.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 76/6
-Over 9.1 | Washington Sundar -> Phil Salt | 1 run(s) [swap] | Score: 77/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 78/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 78/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 78/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 79/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 80/6
-Over 9.W | Washington Sundar -> Phil Salt | WIDE +1 | Score: 80/6
-Over 10.W | Kuldeep Yadav -> Jacob Bethell | WIDE +1 | Score: 81/6
-Over 10.1 | Kuldeep Yadav -> Jacob Bethell | 0 run(s) | Score: 81/6
-Over 10.2 | Kuldeep Yadav -> Jacob Bethell | 4 run(s) | Score: 85/6
-Over 10.3 | Kuldeep Yadav -> Jacob Bethell | 0 run(s) | Score: 85/6
-Over 10.4 | Kuldeep Yadav -> Jacob Bethell | 0 run(s) | Score: 85/6
-Over 10.5 | Kuldeep Yadav -> Phil Salt | 1 run(s) [swap] | Score: 86/6
-Over 10.W | Kuldeep Yadav -> Phil Salt | WIDE +1 | Score: 86/6
-Over 11.1 | Jasprit Bumrah -> Phil Salt | 1 run(s) [swap] | Score: 87/6
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 88/6
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 92/6
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 93/6
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 94/6
-Over 11.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 94/6
-Over 12.1 | Arshdeep Singh -> Jacob Bethell | 2 run(s) | Score: 96/6
-Over 12.W | Arshdeep Singh -> Jacob Bethell | WIDE +1 | Score: 97/6
-Over 12.2 | Arshdeep Singh -> Phil Salt | 1 run(s) [swap] | Score: 98/6
-Over 12.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 99/6
-Over 12.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 99/6
-Over 12.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 103/6
-Over 12.W | Arshdeep Singh -> Phil Salt | WIDE +1 | Score: 109/6
-Over 13.1 | Hardik Pandya -> Jacob Bethell | 6 run(s) | Score: 115/6
-Over 13.2 | Hardik Pandya -> Phil Salt | 1 run(s) [swap] | Score: 116/6
-Over 13.W | Hardik Pandya -> Harry Brook | WICKET | Score: 116/7
-Over 13.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 118/7
-Over 13.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 122/7
-Over 13.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 123/7
-Over 14.1 | Axar Patel -> Jacob Bethell | 4 run(s) | Score: 127/7
-Over 14.2 | Axar Patel -> Jacob Bethell | 0 run(s) | Score: 127/7
-Over 14.3 | Axar Patel -> Jacob Bethell | 2 run(s) | Score: 129/7
-Over 14.W | Axar Patel -> Jacob Bethell | WIDE +1 | Score: 130/7
-Over 14.4 | Axar Patel -> Ben Duckett | WICKET | Score: 130/8
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 132/8
-Over 14.W | Axar Patel -> Ben Duckett | WIDE +1 | Score: 136/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 137/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 137/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 138/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 138/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 139/8
-Over 15.W | Washington Sundar -> Harry Brook | WIDE +1 | Score: 141/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 145/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 147/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 148/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 149/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 150/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 154/8
-Over 16.W | Kuldeep Yadav -> Ben Duckett | WIDE +1 | Score: 158/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 162/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 162/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 163/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 165/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 171/8
-Over 17.W | Hardik Pandya -> Harry Brook | WIDE +1 | Score: 172/8
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WICKET | Score: 172/9
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 172/9
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 173/9
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 173/9
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 175/9
-Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 175/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 175/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 175/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 177/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 178/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 179/9
-Over 19.W | Arshdeep Singh -> Harry Brook | WIDE +1 | Score: 179/9
-Over 20.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 185/9
-Over 20.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 186/9
-Over 20.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 192/9
-Over 20.W | Jasprit Bumrah -> ? | WICKET | Score: 192/10
---- End of SJF innings | England scored 192/10 in 20 over(s) ---
+Over 1.1 | Hardik Pandya -> Phil Salt | 4 run(s) | Score: 4/0
+Over 1.2 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 4/0
+Over 1.3 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 4/0
+Over 1.4 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 4/0
+Over 1.5 | Hardik Pandya -> Phil Salt | 2 run(s) | Score: 6/0
+Over 1.6 | Hardik Pandya -> Phil Salt | 1 run(s) [swap] | Score: 7/0
+Over 2.1 | Axar Patel -> Phil Salt | 0 run(s) | Score: 7/0
+Over 2.2 | Axar Patel -> Phil Salt | 4 run(s) | Score: 11/0
+Over 2.3 | Axar Patel -> Phil Salt | 1 run(s) [swap] | Score: 12/0
+Over 2.4 | Axar Patel -> Jos Buttler | 1 run(s) [swap] | Score: 13/0
+Over 2.5 | Axar Patel -> Phil Salt | 0 run(s) | Score: 13/0
+Over 2.6 | Axar Patel -> Phil Salt | 2 run(s) | Score: 15/0
+Over 3.1 | Washington Sundar -> Jos Buttler | 0 run(s) | Score: 15/0
+Over 3.W | Washington Sundar -> Jos Buttler | WIDE +1 | Score: 16/0
+Over 3.2 | Washington Sundar -> Jos Buttler | 0 run(s) | Score: 16/0
+Over 3.3 | Washington Sundar -> Jos Buttler | 0 run(s) | Score: 16/0
+Over 3.4 | Washington Sundar -> Jos Buttler | 0 run(s) | Score: 16/0
+Over 3.5 | Washington Sundar -> Jos Buttler | 3 run(s) [swap] | Score: 19/0
+Over 3.6 | Washington Sundar -> Phil Salt | 4 run(s) | Score: 23/0
+Over 4.1 | Kuldeep Yadav -> Jos Buttler | 2 run(s) | Score: 25/0
+Over 4.W | Kuldeep Yadav -> Jos Buttler | WIDE +1 | Score: 26/0
+Over 4.2 | Kuldeep Yadav -> Jos Buttler | 0 run(s) | Score: 26/0
+Over 4.3 | Kuldeep Yadav -> Jos Buttler | 0 run(s) | Score: 26/0
+Over 4.4 | Kuldeep Yadav -> Jos Buttler | 0 run(s) | Score: 26/0
+Over 4.5 | Kuldeep Yadav -> Jos Buttler | 4 run(s) | Score: 30/0
+Over 4.6 | Kuldeep Yadav -> Jos Buttler | 1 run(s) [swap] | Score: 31/0
+Over 5.1 | Jasprit Bumrah -> Jos Buttler | 1 run(s) [swap] | Score: 32/0
+Over 5.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 33/0
+Over 5.2 | Jasprit Bumrah -> Phil Salt | 4 run(s) | Score: 37/0
+Over 5.3 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 37/0
+Over 5.4 | Jasprit Bumrah -> Phil Salt | 1 run(s) [swap] | Score: 38/0
+Over 5.5 | Jasprit Bumrah -> Jos Buttler | 1 run(s) [swap] | Score: 39/0
+Over 5.6 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 39/0
+Over 6.1 | Arshdeep Singh -> Jos Buttler | 4 run(s) | Score: 43/0
+Over 6.2 | Arshdeep Singh -> Jos Buttler | 0 run(s) | Score: 43/0
+Over 6.3 | Arshdeep Singh -> Jos Buttler | 1 run(s) [swap] | Score: 44/0
+Over 6.4 | Arshdeep Singh -> Phil Salt | 4 run(s) | Score: 48/0
+Over 6.5 | Arshdeep Singh -> Phil Salt | WICKET | Score: 48/1
+Over 6.6 | Arshdeep Singh -> Harry Brook | 2 run(s) | Score: 50/1
+Over 7.1 | Hardik Pandya -> Jos Buttler | 0 run(s) | Score: 50/1
+Over 7.2 | Hardik Pandya -> Jos Buttler | 6 run(s) | Score: 56/1
+Over 7.3 | Hardik Pandya -> Jos Buttler | 2 run(s) | Score: 58/1
+Over 7.4 | Hardik Pandya -> Jos Buttler | 4 run(s) | Score: 62/1
+Over 7.5 | Hardik Pandya -> Jos Buttler | 0 run(s) | Score: 62/1
+Over 7.6 | Hardik Pandya -> Jos Buttler | 0 run(s) | Score: 62/1
+Over 8.1 | Axar Patel -> Harry Brook | 1 run(s) [swap] | Score: 63/1
+Over 8.2 | Axar Patel -> Jos Buttler | 1 run(s) [swap] | Score: 64/1
+Over 8.3 | Axar Patel -> Harry Brook | 4 run(s) | Score: 68/1
+Over 8.4 | Axar Patel -> Harry Brook | 0 run(s) | Score: 68/1
+Over 8.5 | Axar Patel -> Harry Brook | 4 run(s) | Score: 72/1
+Over 8.6 | Axar Patel -> Harry Brook | 0 run(s) | Score: 72/1
+Over 9.1 | Washington Sundar -> Jos Buttler | 2 run(s) | Score: 74/1
+Over 9.2 | Washington Sundar -> Jos Buttler | 3 run(s) [swap] | Score: 77/1
+Over 9.3 | Washington Sundar -> Harry Brook | 0 run(s) | Score: 77/1
+Over 9.4 | Washington Sundar -> Harry Brook | 1 run(s) [swap] | Score: 78/1
+Over 9.5 | Washington Sundar -> Jos Buttler | 4 run(s) | Score: 82/1
+Over 9.6 | Washington Sundar -> Jos Buttler | 1 run(s) [swap] | Score: 83/1
+Over 10.1 | Kuldeep Yadav -> Jos Buttler | 1 run(s) [swap] | Score: 84/1
+Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 85/1
+Over 10.2 | Kuldeep Yadav -> Harry Brook | 0 run(s) | Score: 85/1
+Over 10.3 | Kuldeep Yadav -> Harry Brook | 2 run(s) | Score: 87/1
+Over 10.W | Kuldeep Yadav -> Harry Brook | WIDE +1 | Score: 88/1
+Over 10.4 | Kuldeep Yadav -> Harry Brook | 2 run(s) | Score: 90/1
+Over 10.5 | Kuldeep Yadav -> Harry Brook | 0 run(s) | Score: 90/1
+Over 10.6 | Kuldeep Yadav -> Harry Brook | 4 run(s) | Score: 94/1
+Over 11.1 | Jasprit Bumrah -> Jos Buttler | 1 run(s) [swap] | Score: 95/1
+Over 11.2 | Jasprit Bumrah -> Harry Brook | 0 run(s) | Score: 95/1
+Over 11.3 | Jasprit Bumrah -> Harry Brook | 1 run(s) [swap] | Score: 96/1
+Over 11.4 | Jasprit Bumrah -> Jos Buttler | 1 run(s) [swap] | Score: 97/1
+Over 11.5 | Jasprit Bumrah -> Harry Brook | 4 run(s) | Score: 101/1
+Over 11.6 | Jasprit Bumrah -> Harry Brook | 2 run(s) | Score: 103/1
+Over 12.1 | Arshdeep Singh -> Jos Buttler | 2 run(s) | Score: 105/1
+Over 12.2 | Arshdeep Singh -> Jos Buttler | 6 run(s) | Score: 111/1
+Over 12.3 | Arshdeep Singh -> Jos Buttler | 1 run(s) [swap] | Score: 112/1
+Over 12.4 | Arshdeep Singh -> Harry Brook | 3 run(s) [swap] | Score: 115/1
+Over 12.5 | Arshdeep Singh -> Jos Buttler | 4 run(s) | Score: 119/1
+Over 12.6 | Arshdeep Singh -> Jos Buttler | 4 run(s) | Score: 123/1
+Over 13.1 | Hardik Pandya -> Harry Brook | 1 run(s) [swap] | Score: 124/1
+Over 13.2 | Hardik Pandya -> Jos Buttler | 0 run(s) | Score: 124/1
+Over 13.3 | Hardik Pandya -> Jos Buttler | 1 run(s) [swap] | Score: 125/1
+Over 13.4 | Hardik Pandya -> Harry Brook | 2 run(s) | Score: 127/1
+Over 13.5 | Hardik Pandya -> Harry Brook | 0 run(s) | Score: 127/1
+Over 13.6 | Hardik Pandya -> Harry Brook | 0 run(s) | Score: 127/1
+Over 14.1 | Axar Patel -> Jos Buttler | 4 run(s) | Score: 131/1
+Over 14.2 | Axar Patel -> Jos Buttler | 0 run(s) | Score: 131/1
+Over 14.3 | Axar Patel -> Jos Buttler | 6 run(s) | Score: 137/1
+Over 14.4 | Axar Patel -> Jos Buttler | 4 run(s) | Score: 141/1
+Over 14.5 | Axar Patel -> Jos Buttler | 0 run(s) | Score: 141/1
+Over 14.6 | Axar Patel -> Jos Buttler | 2 run(s) | Score: 143/1
+Over 15.1 | Washington Sundar -> Harry Brook | 0 run(s) | Score: 143/1
+Over 15.2 | Washington Sundar -> Harry Brook | WICKET | Score: 143/2
+Over 15.3 | Washington Sundar -> Ben Duckett | 0 run(s) | Score: 143/2
+Over 15.4 | Washington Sundar -> Ben Duckett | 0 run(s) | Score: 143/2
+Over 15.5 | Washington Sundar -> Ben Duckett | 6 run(s) | Score: 149/2
+Over 15.6 | Washington Sundar -> Ben Duckett | 6 run(s) | Score: 155/2
+Over 16.1 | Kuldeep Yadav -> Jos Buttler | 1 run(s) [swap] | Score: 156/2
+Over 16.2 | Kuldeep Yadav -> Ben Duckett | 1 run(s) [swap] | Score: 157/2
+Over 16.3 | Kuldeep Yadav -> Jos Buttler | 1 run(s) [swap] | Score: 158/2
+Over 16.4 | Kuldeep Yadav -> Ben Duckett | 0 run(s) | Score: 158/2
+Over 16.5 | Kuldeep Yadav -> Ben Duckett | 0 run(s) | Score: 158/2
+Over 16.6 | Kuldeep Yadav -> Ben Duckett | 3 run(s) [swap] | Score: 161/2
+Over 17.1 | Hardik Pandya -> Ben Duckett | WICKET | Score: 161/3
+Over 17.2 | Hardik Pandya -> Will Jacks | 0 run(s) | Score: 161/3
+Over 17.3 | Hardik Pandya -> Will Jacks | 1 run(s) [swap] | Score: 162/3
+Over 17.4 | Hardik Pandya -> Jos Buttler | 2 run(s) | Score: 164/3
+Over 17.5 | Hardik Pandya -> Jos Buttler | 3 run(s) [swap] | Score: 167/3
+Over 17.6 | Hardik Pandya -> Will Jacks | 0 run(s) | Score: 167/3
+Over 18.1 | Jasprit Bumrah -> Jos Buttler | 2 run(s) | Score: 169/3
+Over 18.2 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 169/3
+Over 18.3 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 169/3
+Over 18.4 | Jasprit Bumrah -> Jos Buttler | 4 run(s) | Score: 173/3
+Over 18.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 174/3
+Over 18.5 | Jasprit Bumrah -> Jos Buttler | 4 run(s) | Score: 178/3
+Over 18.6 | Jasprit Bumrah -> Jos Buttler | 1 run(s) [swap] | Score: 179/3
+Over 19.1 | Arshdeep Singh -> Jos Buttler | 4 run(s) | Score: 183/3
+Over 19.W | Arshdeep Singh -> Jos Buttler | WIDE +1 | Score: 184/3
+Over 19.2 | Arshdeep Singh -> Jos Buttler | 6 run(s) | Score: 190/3
+Over 19.3 | Arshdeep Singh -> Jos Buttler | 0 run(s) | Score: 190/3
+Over 19.4 | Arshdeep Singh -> Jos Buttler | 2 run(s) | Score: 192/3
+Over 19.5 | Arshdeep Singh -> Jos Buttler | 0 run(s) | Score: 192/3
+Over 19.6 | Arshdeep Singh -> Jos Buttler | 1 run(s) [swap] | Score: 193/3
+Over 20.1 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 193/3
+Over 20.2 | Jasprit Bumrah -> Jos Buttler | 4 run(s) | Score: 197/3
+Over 20.3 | Jasprit Bumrah -> Jos Buttler | 6 run(s) | Score: 203/3
+Over 20.4 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 203/3
+Over 20.W | Jasprit Bumrah -> Jos Buttler | WIDE +1 | Score: 204/3
+Over 20.5 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 204/3
+Over 20.6 | Jasprit Bumrah -> Jos Buttler | 0 run(s) | Score: 204/3
+End of FCFS innings. England scored 204/3 in 20 over(s).
+
+Innings Log: SJF | England Batting
+
+Over 1.1 | Hardik Pandya -> Adil Rashid | 6 run(s) | Score: 6/0
+Over 1.W | Hardik Pandya -> Adil Rashid | WIDE +1 | Score: 7/0
+Over 1.2 | Hardik Pandya -> Adil Rashid | WICKET | Score: 7/1
+Over 1.3 | Hardik Pandya -> Luke Wood | 0 run(s) | Score: 7/1
+Over 1.4 | Hardik Pandya -> Luke Wood | 0 run(s) | Score: 7/1
+Over 1.5 | Hardik Pandya -> Luke Wood | 1 run(s) [swap] | Score: 8/1
+Over 1.W | Hardik Pandya -> Jofra Archer | WIDE +1 | Score: 9/1
+Over 1.6 | Hardik Pandya -> Jofra Archer | 0 run(s) | Score: 9/1
+Over 2.1 | Axar Patel -> Luke Wood | WICKET | Score: 9/2
+Over 2.2 | Axar Patel -> Jamie Overton | 0 run(s) | Score: 9/2
+Over 2.3 | Axar Patel -> Jamie Overton | 1 run(s) [swap] | Score: 10/2
+Over 2.4 | Axar Patel -> Jofra Archer | 2 run(s) | Score: 12/2
+Over 2.5 | Axar Patel -> Jofra Archer | 2 run(s) | Score: 14/2
+Over 2.6 | Axar Patel -> Jofra Archer | 0 run(s) | Score: 14/2
+Over 3.1 | Washington Sundar -> Jamie Overton | 4 run(s) | Score: 18/2
+Over 3.2 | Washington Sundar -> Jamie Overton | WICKET | Score: 18/3
+Over 3.W | Washington Sundar -> Sam Curran | WIDE +1 | Score: 19/3
+Over 3.3 | Washington Sundar -> Sam Curran | 2 run(s) | Score: 21/3
+Over 3.4 | Washington Sundar -> Sam Curran | 0 run(s) | Score: 21/3
+Over 3.5 | Washington Sundar -> Sam Curran | 0 run(s) | Score: 21/3
+Over 3.6 | Washington Sundar -> Sam Curran | 0 run(s) | Score: 21/3
+Over 4.1 | Kuldeep Yadav -> Jofra Archer | 1 run(s) [swap] | Score: 22/3
+Over 4.2 | Kuldeep Yadav -> Sam Curran | 1 run(s) [swap] | Score: 23/3
+Over 4.3 | Kuldeep Yadav -> Jofra Archer | 0 run(s) | Score: 23/3
+Over 4.4 | Kuldeep Yadav -> Jofra Archer | 1 run(s) [swap] | Score: 24/3
+Over 4.5 | Kuldeep Yadav -> Sam Curran | 6 run(s) | Score: 30/3
+Over 4.6 | Kuldeep Yadav -> Sam Curran | 1 run(s) [swap] | Score: 31/3
+Over 5.1 | Jasprit Bumrah -> Sam Curran | 4 run(s) | Score: 35/3
+Over 5.2 | Jasprit Bumrah -> Sam Curran | 0 run(s) | Score: 35/3
+Over 5.3 | Jasprit Bumrah -> Sam Curran | 2 run(s) | Score: 37/3
+Over 5.4 | Jasprit Bumrah -> Sam Curran | 0 run(s) | Score: 37/3
+Over 5.5 | Jasprit Bumrah -> Sam Curran | 4 run(s) | Score: 41/3
+Over 5.6 | Jasprit Bumrah -> Sam Curran | 1 run(s) [swap] | Score: 42/3
+Over 6.1 | Arshdeep Singh -> Sam Curran | WICKET | Score: 42/4
+Over 6.2 | Arshdeep Singh -> Jacob Bethell | 0 run(s) | Score: 42/4
+Over 6.3 | Arshdeep Singh -> Jacob Bethell | 1 run(s) [swap] | Score: 43/4
+Over 6.4 | Arshdeep Singh -> Jofra Archer | 0 run(s) | Score: 43/4
+Over 6.5 | Arshdeep Singh -> Jofra Archer | WICKET | Score: 43/5
+Over 6.6 | Arshdeep Singh -> Will Jacks | 2 run(s) | Score: 45/5
+Over 7.1 | Hardik Pandya -> Jacob Bethell | 0 run(s) | Score: 45/5
+Over 7.2 | Hardik Pandya -> Jacob Bethell | 0 run(s) | Score: 45/5
+Over 7.3 | Hardik Pandya -> Jacob Bethell | 2 run(s) | Score: 47/5
+Over 7.4 | Hardik Pandya -> Jacob Bethell | 2 run(s) | Score: 49/5
+Over 7.5 | Hardik Pandya -> Jacob Bethell | 1 run(s) [swap] | Score: 50/5
+Over 7.6 | Hardik Pandya -> Will Jacks | 1 run(s) [swap] | Score: 51/5
+Over 8.1 | Axar Patel -> Will Jacks | 2 run(s) | Score: 53/5
+Over 8.2 | Axar Patel -> Will Jacks | 4 run(s) | Score: 57/5
+Over 8.3 | Axar Patel -> Will Jacks | 1 run(s) [swap] | Score: 58/5
+Over 8.4 | Axar Patel -> Jacob Bethell | 0 run(s) | Score: 58/5
+Over 8.5 | Axar Patel -> Jacob Bethell | 0 run(s) | Score: 58/5
+Over 8.6 | Axar Patel -> Jacob Bethell | 2 run(s) | Score: 60/5
+Over 9.1 | Washington Sundar -> Will Jacks | 4 run(s) | Score: 64/5
+Over 9.2 | Washington Sundar -> Will Jacks | 6 run(s) | Score: 70/5
+Over 9.3 | Washington Sundar -> Will Jacks | 1 run(s) [swap] | Score: 71/5
+Over 9.4 | Washington Sundar -> Jacob Bethell | WICKET | Score: 71/6
+Over 9.5 | Washington Sundar -> Phil Salt | 0 run(s) | Score: 71/6
+Over 9.6 | Washington Sundar -> Phil Salt | 0 run(s) | Score: 71/6
+Over 10.1 | Kuldeep Yadav -> Will Jacks | 4 run(s) | Score: 75/6
+Over 10.W | Kuldeep Yadav -> Will Jacks | WIDE +1 | Score: 76/6
+Over 10.2 | Kuldeep Yadav -> Will Jacks | 2 run(s) | Score: 78/6
+Over 10.3 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 78/6
+Over 10.4 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 78/6
+Over 10.5 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 78/6
+Over 10.6 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 78/6
+Over 11.1 | Jasprit Bumrah -> Phil Salt | 3 run(s) [swap] | Score: 81/6
+Over 11.2 | Jasprit Bumrah -> Will Jacks | 0 run(s) | Score: 81/6
+Over 11.3 | Jasprit Bumrah -> Will Jacks | 1 run(s) [swap] | Score: 82/6
+Over 11.4 | Jasprit Bumrah -> Phil Salt | 2 run(s) | Score: 84/6
+Over 11.5 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 84/6
+Over 11.6 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 84/6
+Over 12.1 | Arshdeep Singh -> Will Jacks | 2 run(s) | Score: 86/6
+Over 12.2 | Arshdeep Singh -> Will Jacks | 1 run(s) [swap] | Score: 87/6
+Over 12.3 | Arshdeep Singh -> Phil Salt | 0 run(s) | Score: 87/6
+Over 12.4 | Arshdeep Singh -> Phil Salt | 1 run(s) [swap] | Score: 88/6
+Over 12.5 | Arshdeep Singh -> Will Jacks | 0 run(s) | Score: 88/6
+Over 12.6 | Arshdeep Singh -> Will Jacks | 1 run(s) [swap] | Score: 89/6
+Over 13.1 | Hardik Pandya -> Will Jacks | 6 run(s) | Score: 95/6
+Over 13.2 | Hardik Pandya -> Will Jacks | 4 run(s) | Score: 99/6
+Over 13.3 | Hardik Pandya -> Will Jacks | 0 run(s) | Score: 99/6
+Over 13.4 | Hardik Pandya -> Will Jacks | 6 run(s) | Score: 105/6
+Over 13.5 | Hardik Pandya -> Will Jacks | 1 run(s) [swap] | Score: 106/6
+Over 13.6 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 106/6
+Over 14.1 | Axar Patel -> Will Jacks | 6 run(s) | Score: 112/6
+Over 14.2 | Axar Patel -> Will Jacks | 1 run(s) [swap] | Score: 113/6
+Over 14.3 | Axar Patel -> Phil Salt | 4 run(s) | Score: 117/6
+Over 14.4 | Axar Patel -> Phil Salt | 1 run(s) [swap] | Score: 118/6
+Over 14.5 | Axar Patel -> Will Jacks | 1 run(s) [swap] | Score: 119/6
+Over 14.W | Axar Patel -> Phil Salt | WIDE +1 | Score: 120/6
+Over 14.6 | Axar Patel -> Phil Salt | 0 run(s) | Score: 120/6
+Over 15.1 | Washington Sundar -> Will Jacks | 0 run(s) | Score: 120/6
+Over 15.2 | Washington Sundar -> Will Jacks | 1 run(s) [swap] | Score: 121/6
+Over 15.3 | Washington Sundar -> Phil Salt | 0 run(s) | Score: 121/6
+Over 15.4 | Washington Sundar -> Phil Salt | 1 run(s) [swap] | Score: 122/6
+Over 15.5 | Washington Sundar -> Will Jacks | 0 run(s) | Score: 122/6
+Over 15.6 | Washington Sundar -> Will Jacks | 0 run(s) | Score: 122/6
+Over 16.1 | Kuldeep Yadav -> Phil Salt | 0 run(s) | Score: 122/6
+Over 16.2 | Kuldeep Yadav -> Phil Salt | 1 run(s) [swap] | Score: 123/6
+Over 16.3 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 123/6
+Over 16.4 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 123/6
+Over 16.5 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 123/6
+Over 16.6 | Kuldeep Yadav -> Will Jacks | 2 run(s) | Score: 125/6
+Over 17.1 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 125/6
+Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 126/6
+Over 17.W | Hardik Pandya -> Phil Salt | WIDE +1 | Score: 127/6
+Over 17.2 | Hardik Pandya -> Phil Salt | 0 run(s) | Score: 127/6
+Over 17.3 | Hardik Pandya -> Phil Salt | 2 run(s) | Score: 129/6
+Over 17.4 | Hardik Pandya -> Phil Salt | 1 run(s) [swap] | Score: 130/6
+Over 17.5 | Hardik Pandya -> Will Jacks | 2 run(s) | Score: 132/6
+Over 17.6 | Hardik Pandya -> Will Jacks | 0 run(s) | Score: 132/6
+Over 18.1 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 132/6
+Over 18.2 | Jasprit Bumrah -> Phil Salt | 2 run(s) | Score: 134/6
+Over 18.W | Jasprit Bumrah -> Phil Salt | WIDE +1 | Score: 135/6
+Over 18.3 | Jasprit Bumrah -> Phil Salt | 1 run(s) [swap] | Score: 136/6
+Over 18.4 | Jasprit Bumrah -> Will Jacks | WICKET | Score: 136/7
+Over 18.5 | Jasprit Bumrah -> Harry Brook | 3 run(s) [swap] | Score: 139/7
+Over 18.6 | Jasprit Bumrah -> Phil Salt | 6 run(s) | Score: 145/7
+Over 19.1 | Arshdeep Singh -> Harry Brook | 1 run(s) [swap] | Score: 146/7
+Over 19.2 | Arshdeep Singh -> Phil Salt | 1 run(s) [swap] | Score: 147/7
+Over 19.3 | Arshdeep Singh -> Harry Brook | 0 run(s) | Score: 147/7
+Over 19.4 | Arshdeep Singh -> Harry Brook | WICKET | Score: 147/8
+Over 19.5 | Arshdeep Singh -> Ben Duckett | 4 run(s) | Score: 151/8
+Over 19.6 | Arshdeep Singh -> Ben Duckett | 0 run(s) | Score: 151/8
+Over 20.1 | Jasprit Bumrah -> Phil Salt | 0 run(s) | Score: 151/8
+Over 20.2 | Jasprit Bumrah -> Phil Salt | 4 run(s) | Score: 155/8
+Over 20.3 | Jasprit Bumrah -> Phil Salt | 1 run(s) [swap] | Score: 156/8
+Over 20.4 | Jasprit Bumrah -> Ben Duckett | 2 run(s) | Score: 158/8
+Over 20.5 | Jasprit Bumrah -> Ben Duckett | 3 run(s) [swap] | Score: 161/8
+Over 20.6 | Jasprit Bumrah -> Phil Salt | 2 run(s) | Score: 163/8
+End of SJF innings. England scored 163/8 in 20 over(s).
+
+Innings Log: SJF | England Batting
+
+Over 1.1 | Hardik Pandya -> Adil Rashid | 2 run(s) | Score: 2/0
+Over 1.2 | Hardik Pandya -> Adil Rashid | 1 run(s) [swap] | Score: 3/0
+Over 1.3 | Hardik Pandya -> Jofra Archer | 2 run(s) | Score: 5/0
+Over 1.4 | Hardik Pandya -> Jofra Archer | 4 run(s) | Score: 9/0
+Over 1.5 | Hardik Pandya -> Jofra Archer | WICKET | Score: 9/1
+Over 1.6 | Hardik Pandya -> Luke Wood | WICKET | Score: 9/2
+Over 2.1 | Axar Patel -> Adil Rashid | 0 run(s) | Score: 9/2
+Over 2.2 | Axar Patel -> Adil Rashid | 3 run(s) [swap] | Score: 12/2
+Over 2.W | Axar Patel -> Jamie Overton | WIDE +1 | Score: 13/2
+Over 2.3 | Axar Patel -> Jamie Overton | WICKET | Score: 13/3
+Over 2.W | Axar Patel -> Sam Curran | WIDE +1 | Score: 14/3
+Over 2.4 | Axar Patel -> Sam Curran | 0 run(s) | Score: 14/3
+Over 2.5 | Axar Patel -> Sam Curran | 0 run(s) | Score: 14/3
+Over 2.6 | Axar Patel -> Sam Curran | 2 run(s) | Score: 16/3
+Over 3.1 | Washington Sundar -> Adil Rashid | 0 run(s) | Score: 16/3
+Over 3.2 | Washington Sundar -> Adil Rashid | 0 run(s) | Score: 16/3
+Over 3.3 | Washington Sundar -> Adil Rashid | 1 run(s) [swap] | Score: 17/3
+Over 3.4 | Washington Sundar -> Sam Curran | 0 run(s) | Score: 17/3
+Over 3.W | Washington Sundar -> Sam Curran | WIDE +1 | Score: 18/3
+Over 3.5 | Washington Sundar -> Sam Curran | 1 run(s) [swap] | Score: 19/3
+Over 3.6 | Washington Sundar -> Adil Rashid | 1 run(s) [swap] | Score: 20/3
+Over 4.1 | Kuldeep Yadav -> Adil Rashid | 0 run(s) | Score: 20/3
+Over 4.2 | Kuldeep Yadav -> Adil Rashid | 1 run(s) [swap] | Score: 21/3
+Over 4.3 | Kuldeep Yadav -> Sam Curran | 0 run(s) | Score: 21/3
+Over 4.4 | Kuldeep Yadav -> Sam Curran | 0 run(s) | Score: 21/3
+Over 4.5 | Kuldeep Yadav -> Sam Curran | 6 run(s) | Score: 27/3
+Over 4.6 | Kuldeep Yadav -> Sam Curran | 4 run(s) | Score: 31/3
+Over 5.1 | Jasprit Bumrah -> Adil Rashid | 0 run(s) | Score: 31/3
+Over 5.2 | Jasprit Bumrah -> Adil Rashid | 1 run(s) [swap] | Score: 32/3
+Over 5.3 | Jasprit Bumrah -> Sam Curran | WICKET | Score: 32/4
+Over 5.W | Jasprit Bumrah -> Jacob Bethell | WIDE +1 | Score: 33/4
+Over 5.4 | Jasprit Bumrah -> Jacob Bethell | 0 run(s) | Score: 33/4
+Over 5.5 | Jasprit Bumrah -> Jacob Bethell | WICKET | Score: 33/5
+Over 5.6 | Jasprit Bumrah -> Will Jacks | 2 run(s) | Score: 35/5
+Over 6.1 | Arshdeep Singh -> Adil Rashid | 0 run(s) | Score: 35/5
+Over 6.2 | Arshdeep Singh -> Adil Rashid | 2 run(s) | Score: 37/5
+Over 6.3 | Arshdeep Singh -> Adil Rashid | 0 run(s) | Score: 37/5
+Over 6.4 | Arshdeep Singh -> Adil Rashid | 0 run(s) | Score: 37/5
+Over 6.5 | Arshdeep Singh -> Adil Rashid | WICKET | Score: 37/6
+Over 6.6 | Arshdeep Singh -> Phil Salt | 6 run(s) | Score: 43/6
+Over 7.1 | Hardik Pandya -> Will Jacks | 2 run(s) | Score: 45/6
+Over 7.2 | Hardik Pandya -> Will Jacks | 3 run(s) [swap] | Score: 48/6
+Over 7.3 | Hardik Pandya -> Phil Salt | WICKET | Score: 48/7
+Over 7.4 | Hardik Pandya -> Harry Brook | 4 run(s) | Score: 52/7
+Over 7.5 | Hardik Pandya -> Harry Brook | 0 run(s) | Score: 52/7
+Over 7.6 | Hardik Pandya -> Harry Brook | 3 run(s) [swap] | Score: 55/7
+Over 8.1 | Axar Patel -> Harry Brook | 2 run(s) | Score: 57/7
+Over 8.2 | Axar Patel -> Harry Brook | 0 run(s) | Score: 57/7
+Over 8.W | Axar Patel -> Harry Brook | WIDE +1 | Score: 58/7
+Over 8.3 | Axar Patel -> Harry Brook | 4 run(s) | Score: 62/7
+Over 8.4 | Axar Patel -> Harry Brook | 0 run(s) | Score: 62/7
+Over 8.5 | Axar Patel -> Harry Brook | 0 run(s) | Score: 62/7
+Over 8.6 | Axar Patel -> Harry Brook | 4 run(s) | Score: 66/7
+Over 9.1 | Washington Sundar -> Will Jacks | 1 run(s) [swap] | Score: 67/7
+Over 9.2 | Washington Sundar -> Harry Brook | 0 run(s) | Score: 67/7
+Over 9.3 | Washington Sundar -> Harry Brook | 0 run(s) | Score: 67/7
+Over 9.4 | Washington Sundar -> Harry Brook | 1 run(s) [swap] | Score: 68/7
+Over 9.5 | Washington Sundar -> Will Jacks | 4 run(s) | Score: 72/7
+Over 9.6 | Washington Sundar -> Will Jacks | 2 run(s) | Score: 74/7
+Over 10.1 | Kuldeep Yadav -> Harry Brook | 2 run(s) | Score: 76/7
+Over 10.2 | Kuldeep Yadav -> Harry Brook | 1 run(s) [swap] | Score: 77/7
+Over 10.3 | Kuldeep Yadav -> Will Jacks | 0 run(s) | Score: 77/7
+Over 10.4 | Kuldeep Yadav -> Will Jacks | 4 run(s) | Score: 81/7
+Over 10.5 | Kuldeep Yadav -> Will Jacks | WICKET | Score: 81/8
+Over 10.6 | Kuldeep Yadav -> Ben Duckett | 0 run(s) | Score: 81/8
+Over 11.1 | Jasprit Bumrah -> Harry Brook | 1 run(s) [swap] | Score: 82/8
+Over 11.2 | Jasprit Bumrah -> Ben Duckett | 4 run(s) | Score: 86/8
+Over 11.3 | Jasprit Bumrah -> Ben Duckett | 1 run(s) [swap] | Score: 87/8
+Over 11.4 | Jasprit Bumrah -> Harry Brook | 0 run(s) | Score: 87/8
+Over 11.5 | Jasprit Bumrah -> Harry Brook | 2 run(s) | Score: 89/8
+Over 11.6 | Jasprit Bumrah -> Harry Brook | 6 run(s) | Score: 95/8
+Over 12.1 | Arshdeep Singh -> Ben Duckett | 1 run(s) [swap] | Score: 96/8
+Over 12.2 | Arshdeep Singh -> Harry Brook | 2 run(s) | Score: 98/8
+Over 12.3 | Arshdeep Singh -> Harry Brook | 1 run(s) [swap] | Score: 99/8
+Over 12.4 | Arshdeep Singh -> Ben Duckett | 2 run(s) | Score: 101/8
+Over 12.5 | Arshdeep Singh -> Ben Duckett | 2 run(s) | Score: 103/8
+Over 12.6 | Arshdeep Singh -> Ben Duckett | 4 run(s) | Score: 107/8
+Over 13.1 | Hardik Pandya -> Harry Brook | 1 run(s) [swap] | Score: 108/8
+Over 13.2 | Hardik Pandya -> Ben Duckett | 0 run(s) | Score: 108/8
+Over 13.3 | Hardik Pandya -> Ben Duckett | 1 run(s) [swap] | Score: 109/8
+Over 13.4 | Hardik Pandya -> Harry Brook | WICKET | Score: 109/9
+Over 13.5 | Hardik Pandya -> Jos Buttler | 4 run(s) | Score: 113/9
+Over 13.6 | Hardik Pandya -> Jos Buttler | 2 run(s) | Score: 115/9
+Over 14.1 | Axar Patel -> Ben Duckett | 2 run(s) | Score: 117/9
+Over 14.2 | Axar Patel -> Ben Duckett | 1 run(s) [swap] | Score: 118/9
+Over 14.3 | Axar Patel -> Jos Buttler | 0 run(s) | Score: 118/9
+Over 14.4 | Axar Patel -> Jos Buttler | 1 run(s) [swap] | Score: 119/9
+Over 14.5 | Axar Patel -> Ben Duckett | 3 run(s) [swap] | Score: 122/9
+Over 14.6 | Axar Patel -> Jos Buttler | 0 run(s) | Score: 122/9
+Over 15.1 | Washington Sundar -> Ben Duckett | 0 run(s) | Score: 122/9
+Over 15.2 | Washington Sundar -> Ben Duckett | 0 run(s) | Score: 122/9
+Over 15.3 | Washington Sundar -> Ben Duckett | WICKET | Score: 122/10
+End of SJF innings. England scored 122/10 in 15 over(s).
+
+Innings Log: SJF | India Batting
+
+Over 1.1 | Will Jacks -> Kuldeep Yadav | 4 run(s) | Score: 4/0
+Over 1.W | Will Jacks -> Kuldeep Yadav | WIDE +1 | Score: 5/0
+Over 1.2 | Will Jacks -> Kuldeep Yadav | WICKET | Score: 5/1
+Over 1.3 | Will Jacks -> Arshdeep Singh | WICKET | Score: 5/2
+Over 1.4 | Will Jacks -> Axar Patel | 1 run(s) [swap] | Score: 6/2
+Over 1.5 | Will Jacks -> Jasprit Bumrah | 1 run(s) [swap] | Score: 7/2
+Over 1.6 | Will Jacks -> Axar Patel | 0 run(s) | Score: 7/2
+Over 2.1 | Sam Curran -> Jasprit Bumrah | 1 run(s) [swap] | Score: 8/2
+Over 2.2 | Sam Curran -> Axar Patel | 4 run(s) | Score: 12/2
+Over 2.3 | Sam Curran -> Axar Patel | 3 run(s) [swap] | Score: 15/2
+Over 2.4 | Sam Curran -> Jasprit Bumrah | 2 run(s) | Score: 17/2
+Over 2.5 | Sam Curran -> Jasprit Bumrah | WICKET | Score: 17/3
+Over 2.6 | Sam Curran -> Washington Sundar | 4 run(s) | Score: 21/3
+Over 3.1 | Jacob Bethell -> Axar Patel | 6 run(s) | Score: 27/3
+Over 3.2 | Jacob Bethell -> Axar Patel | 1 run(s) [swap] | Score: 28/3
+Over 3.3 | Jacob Bethell -> Washington Sundar | 0 run(s) | Score: 28/3
+Over 3.4 | Jacob Bethell -> Washington Sundar | 1 run(s) [swap] | Score: 29/3
+Over 3.5 | Jacob Bethell -> Axar Patel | 6 run(s) | Score: 35/3
+Over 3.6 | Jacob Bethell -> Axar Patel | 0 run(s) | Score: 35/3
+Over 4.1 | Adil Rashid -> Washington Sundar | 1 run(s) [swap] | Score: 36/3
+Over 4.W | Adil Rashid -> Axar Patel | WIDE +1 | Score: 37/3
+Over 4.W | Adil Rashid -> Axar Patel | WIDE +1 | Score: 38/3
+Over 4.2 | Adil Rashid -> Axar Patel | 2 run(s) | Score: 40/3
+Over 4.3 | Adil Rashid -> Axar Patel | 2 run(s) | Score: 42/3
+Over 4.4 | Adil Rashid -> Axar Patel | 0 run(s) | Score: 42/3
+Over 4.5 | Adil Rashid -> Axar Patel | 1 run(s) [swap] | Score: 43/3
+Over 4.6 | Adil Rashid -> Washington Sundar | 0 run(s) | Score: 43/3
+Over 5.1 | Jofra Archer -> Axar Patel | 1 run(s) [swap] | Score: 44/3
+Over 5.2 | Jofra Archer -> Washington Sundar | 3 run(s) [swap] | Score: 47/3
+Over 5.W | Jofra Archer -> Axar Patel | WIDE +1 | Score: 48/3
+Over 5.3 | Jofra Archer -> Axar Patel | 1 run(s) [swap] | Score: 49/3
+Over 5.4 | Jofra Archer -> Washington Sundar | 1 run(s) [swap] | Score: 50/3
+Over 5.5 | Jofra Archer -> Axar Patel | 4 run(s) | Score: 54/3
+Over 5.6 | Jofra Archer -> Axar Patel | 4 run(s) | Score: 58/3
+Over 6.1 | Luke Wood -> Washington Sundar | 1 run(s) [swap] | Score: 59/3
+Over 6.2 | Luke Wood -> Axar Patel | 1 run(s) [swap] | Score: 60/3
+Over 6.3 | Luke Wood -> Washington Sundar | 0 run(s) | Score: 60/3
+Over 6.4 | Luke Wood -> Washington Sundar | 0 run(s) | Score: 60/3
+Over 6.5 | Luke Wood -> Washington Sundar | WICKET | Score: 60/4
+Over 6.6 | Luke Wood -> Hardik Pandya | 2 run(s) | Score: 62/4
+Over 7.1 | Jamie Overton -> Axar Patel | 4 run(s) | Score: 66/4
+Over 7.2 | Jamie Overton -> Axar Patel | 1 run(s) [swap] | Score: 67/4
+Over 7.3 | Jamie Overton -> Hardik Pandya | 1 run(s) [swap] | Score: 68/4
+Over 7.4 | Jamie Overton -> Axar Patel | 0 run(s) | Score: 68/4
+Over 7.5 | Jamie Overton -> Axar Patel | WICKET | Score: 68/5
+Over 7.6 | Jamie Overton -> Rinku Singh | 2 run(s) | Score: 70/5
+Over 8.1 | Will Jacks -> Hardik Pandya | 1 run(s) [swap] | Score: 71/5
+Over 8.W | Will Jacks -> Rinku Singh | WIDE +1 | Score: 72/5
+Over 8.2 | Will Jacks -> Rinku Singh | 1 run(s) [swap] | Score: 73/5
+Over 8.3 | Will Jacks -> Hardik Pandya | 0 run(s) | Score: 73/5
+Over 8.4 | Will Jacks -> Hardik Pandya | 4 run(s) | Score: 77/5
+Over 8.5 | Will Jacks -> Hardik Pandya | 1 run(s) [swap] | Score: 78/5
+Over 8.6 | Will Jacks -> Rinku Singh | 1 run(s) [swap] | Score: 79/5
+Over 9.1 | Sam Curran -> Rinku Singh | 1 run(s) [swap] | Score: 80/5
+Over 9.2 | Sam Curran -> Hardik Pandya | 0 run(s) | Score: 80/5
+Over 9.3 | Sam Curran -> Hardik Pandya | 0 run(s) | Score: 80/5
+Over 9.4 | Sam Curran -> Hardik Pandya | 2 run(s) | Score: 82/5
+Over 9.5 | Sam Curran -> Hardik Pandya | 0 run(s) | Score: 82/5
+Over 9.6 | Sam Curran -> Hardik Pandya | WICKET | Score: 82/6
+Over 10.1 | Jacob Bethell -> Rinku Singh | WICKET | Score: 82/7
+Over 10.2 | Jacob Bethell -> Yashasvi Jaiswal | 1 run(s) [swap] | Score: 83/7
+Over 10.3 | Jacob Bethell -> Rishabh Pant | 2 run(s) | Score: 85/7
+Over 10.4 | Jacob Bethell -> Rishabh Pant | 4 run(s) | Score: 89/7
+Over 10.5 | Jacob Bethell -> Rishabh Pant | 0 run(s) | Score: 89/7
+Over 10.6 | Jacob Bethell -> Rishabh Pant | WICKET | Score: 89/8
+Over 11.1 | Adil Rashid -> Yashasvi Jaiswal | 2 run(s) | Score: 91/8
+Over 11.2 | Adil Rashid -> Yashasvi Jaiswal | 1 run(s) [swap] | Score: 92/8
+Over 11.3 | Adil Rashid -> Suryakumar Yadav | 0 run(s) | Score: 92/8
+Over 11.4 | Adil Rashid -> Suryakumar Yadav | 0 run(s) | Score: 92/8
+Over 11.5 | Adil Rashid -> Suryakumar Yadav | 1 run(s) [swap] | Score: 93/8
+Over 11.6 | Adil Rashid -> Yashasvi Jaiswal | 2 run(s) | Score: 95/8
+Over 12.W | Jofra Archer -> Suryakumar Yadav | WIDE +1 | Score: 96/8
+Over 12.1 | Jofra Archer -> Suryakumar Yadav | 2 run(s) | Score: 98/8
+Over 12.2 | Jofra Archer -> Suryakumar Yadav | 6 run(s) | Score: 104/8
+Over 12.3 | Jofra Archer -> Suryakumar Yadav | 1 run(s) [swap] | Score: 105/8
+Over 12.4 | Jofra Archer -> Yashasvi Jaiswal | 0 run(s) | Score: 105/8
+Over 12.W | Jofra Archer -> Yashasvi Jaiswal | WIDE +1 | Score: 106/8
+Over 12.5 | Jofra Archer -> Yashasvi Jaiswal | WICKET | Score: 106/9
+Over 12.6 | Jofra Archer -> Shubman Gill | 0 run(s) | Score: 106/9
+Over 13.1 | Luke Wood -> Suryakumar Yadav | 4 run(s) | Score: 110/9
+Over 13.2 | Luke Wood -> Suryakumar Yadav | 0 run(s) | Score: 110/9
+Over 13.3 | Luke Wood -> Suryakumar Yadav | 6 run(s) | Score: 116/9
+Over 13.4 | Luke Wood -> Suryakumar Yadav | 0 run(s) | Score: 116/9
+Over 13.5 | Luke Wood -> Suryakumar Yadav | 1 run(s) [swap] | Score: 117/9
+Over 13.6 | Luke Wood -> Shubman Gill | 4 run(s) | Score: 121/9
+Over 14.1 | Jamie Overton -> Suryakumar Yadav | 1 run(s) [swap] | Score: 122/9
+Over 14.2 | Jamie Overton -> Shubman Gill | 0 run(s) | Score: 122/9
+Over 14.3 | Jamie Overton -> Shubman Gill | 6 run(s) | Score: 128/9
+End of SJF innings. India scored 128/9 in 14 over(s).

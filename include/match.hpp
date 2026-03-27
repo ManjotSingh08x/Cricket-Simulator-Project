@@ -13,7 +13,7 @@ enum class MatchIntensity { NORMAL, HIGH };
 
 static constexpr int DEATH_OVERS_THRESHOLD = 3;
 
-// 1. Data structures for tracking match phases and logging thread-level pitch acquisitions
+// 1. Data Structures: Defines match intensity states and tracks thread-level pitch acquisition events.
 struct PitchBallEvent {
     int  total_ball;        
     int  over;              
@@ -23,12 +23,12 @@ struct PitchBallEvent {
     bool is_wide;
     int  runs;
     bool is_wicket;
-    bool is_caught;
+    bool is_caught;     
 };
 
 class Match {
 private:
-    // 2. Core match state and concurrency context
+    // 2. Core Match State: Manages team rosters, live statistics, and the shared concurrency context.
     std::vector<Player*> india_team;
     std::vector<Player*> england_team;
     std::vector<Player*> batting_team;
@@ -42,6 +42,8 @@ private:
     int wickets      = 0;
     int target_overs = 20;
     int total_balls  = 0;   
+    int target_runs  = -1;  
+    bool deadlock_enabled_ = true;  
 
     MatchIntensity match_intensity = MatchIntensity::NORMAL;
 
@@ -50,15 +52,12 @@ private:
     Bowler* current_bowler = nullptr;
 
     MatchContext context;
-
     std::unique_ptr<BattingScheduler> scheduler;
     std::set<std::string> batted_set;
-
     std::vector<PitchBallEvent> pitch_events;
 
     void simulateBall();
     void cleanup();
-
     void maybeRecordBatStart(Player* p);
     void savePitchGanttChart(const std::string& filepath, SchedulerMode mode) const;
 
@@ -66,14 +65,15 @@ public:
     Match();
     ~Match();
 
+    // 3. Execution Interface: Methods for match initialization, tossing, and triggering the main umpire loop.
     bool start(const std::string& india_path  = "stats/india.txt",
                const std::string& england_path = "stats/england.txt");
 
     bool toss(const std::string& force_batting_team = "");
-
-    // 3. Main execution loop: initializes threads, acts as the synchronization umpire, and logs outcomes
     bool run(int num_overs = 20, SchedulerMode mode = SchedulerMode::FCFS);
 
+    void setTargetRuns(int target);
+    void setDeadlockEnabled(bool enabled);
     void setBattingOrder(const std::vector<int>& new_indices);
     void setBowlingOrder(const std::vector<int>& new_indices);
 
@@ -89,4 +89,4 @@ public:
     const BattingScheduler* getScheduler() const { return scheduler.get(); }
 };
 
-#endif // MATCH_HPP
+#endif 
