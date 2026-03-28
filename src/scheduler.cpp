@@ -124,8 +124,8 @@ double BattingScheduler::computeAndLog(const string& filepath) const{
     double avg_all = total_count>0 ? total_wait/total_count : 0.0;
     double avg_middle = middle_count>0 ? middle_wait/middle_count : 0.0;
 
-    out<<"Average waiting time all "<<fixed<<setprecision(2)<<avg_all<<endl;
-    out<<"Average waiting time middle "<<fixed<<setprecision(2)<<avg_middle<<endl<<endl;
+    out<<"Average waiting time all "<<fixed<<setprecision(2)<<avg_all << " Balls "<<endl;
+    out<<"Average waiting time middle "<<fixed<<setprecision(2)<<avg_middle<< " Balls "<<endl<<endl;
 
     return avg_middle;
 }
@@ -224,8 +224,8 @@ void BattingScheduler::saveComparisonLog(const string& filepath,
 
     if(count>0)
     {
-        out<<"Avg FCFS "<<fixed<<setprecision(2)<<all_fcfs/count<<endl;
-        out<<"Avg SJF "<<fixed<<setprecision(2)<<all_sjf/count<<endl;
+        out<<"Avg FCFS "<<fixed<<setprecision(2)<<all_fcfs/count<<" Balls "<<endl;
+        out<<"Avg SJF "<<fixed<<setprecision(2)<<all_sjf/count<< " Balls "<<endl;
     }
 
     out<<endl;
