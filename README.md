@@ -280,17 +280,26 @@ Average Waiting Time Results from Simulator Logs:
 
 ### Gantt Chart: Thread Execution Over Time
 
-![alt text](image.png)
-Description: This chart outlines thread activity across a 120-ball innings. Under the FCFS model, long idle periods are visible for high-priority threads blocked by low-priority ones. The SJF configuration visually demonstrates high-priority threads acquiring the pitch earlier, eliminating the convoy effect.
+![alt text](img/gantt.png)
+
+**Description**: This chart outlines thread activity across a 120-ball innings. Under the FCFS model, long idle periods are visible for high-priority threads blocked by low-priority ones. The SJF configuration visually demonstrates high-priority threads acquiring the pitch earlier, eliminating the convoy effect.
 
 ### Deadlock Detection State Matrix
 
 ![alt text](img/deadlock.png)
 
-Description: Visual representation of the matrix tracking tool. The logs output periodic checks against pitch_mutex, field_mutex, and roster_mutex. It demonstrates the algorithm verifying the available resource vector against active thread holding patterns to identify circular dependencies.
+**Description**: Visual representation of the matrix tracking tool. The logs output periodic checks against pitch_mutex, field_mutex, and roster_mutex. It demonstrates the algorithm verifying the available resource vector against active thread holding patterns to identify circular dependencies.
 
 ### SJF vs FCFS Throughput Comparison
 
 ![alt text](img/sjffcfs.png)
 
-Description: This plot compares the score progression over 20 overs between the two scheduling algorithms. The SJF curve demonstrates a steeper trajectory in the early and middle sections, verifying that optimizing burst order yields higher total system throughput.
+**Description**: This plot compares the score progression over 20 overs between the two scheduling algorithms. The SJF curve demonstrates a steeper trajectory in the early and middle sections, verifying that optimizing burst order yields higher total system throughput.
+
+## Author Contributions
+
+**Manjot Singh**: Foundational structure, mutex and synchronization logic. Resolved condition variable conflicts.
+**Naivadhya Garg**: Implemented Scheduling Algorithms (comparision between SJF and FCFs) and logs. Bowler\Batsman rotation logic
+**Garima Sidana**: Deadlock detection and termination algorithm along with deadlock logs. (Banker's algorithm)
+**Prabhat Chandra Tiwari**: Provided statistical analysis for realistic matches
+**Abhinav Shresth:** implement probabilistic ball and fielding functionality.
